@@ -350,8 +350,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 24px;
-            flex-wrap: wrap;
+            gap: 20px;
+            flex-wrap: nowrap;
             margin-bottom: 50px;
         }
         .team-avatar-btn {
@@ -360,8 +360,9 @@
             padding: 0;
             cursor: pointer;
             border-radius: 50%;
-            width: 145px;
-            height: 145px;
+            flex: 0 1 130px;
+            max-width: 130px;
+            aspect-ratio: 1 / 1;
             overflow: hidden;
             transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
             opacity: 0.8;
@@ -456,8 +457,8 @@
             .split-row { grid-template-columns: 1fr; margin-bottom: 50px; gap: 40px; }
             .split-row:nth-child(even) .split-text { order: 0; } 
             
-            .team-avatars { gap: 15px; }
-            .team-avatar-btn { width: 95px; height: 95px; }
+            .team-avatars { gap: 10px; }
+            .team-avatar-btn { flex: 1 1 0; max-width: 95px; }
             .team-spotlight { grid-template-columns: 1fr; gap: 30px; text-align: left; }
             .team-spotlight-img { max-width: 240px; margin: 0 auto; }
             .team-spotlight-bio h3 { text-align: center; }
@@ -557,7 +558,7 @@
         <section class="bg-light">
             <div class="content-section" style="padding: 0;">
                 
-                <!-- Split Row 1: History -->
+               <!-- Split Row 1: History -->
                 <article id="history" class="split-row scroll-reveal">
                     <div class="split-img-container">
                         <img src="About-1.jpg" alt="Decades of lithographic printing history at GoWise Print in Norfolk">
@@ -567,6 +568,32 @@
                         <p>Since 1983, GoWise has been at the heart of the Norfolk print community. We are an independent, family-run business based in Thorpe St Andrew, Norwich.</p>
                         <p>For over 40 years, we have been the silent partner behind the brochures, zines, books, and branding that define local businesses and independent creators alike. We don't just print; we consult, we craft, and we ensure that every project—whether it is 50 business cards or 10,000 professional booklets—receives the exact same expert attention.</p>
                         <img src="history-icon.svg" alt="History of GoWise Print icon" class="section-icon">
+                    </div>
+                </article>
+
+                <!-- Split Row 2: Sustainability -->
+                <article id="sustainability" class="split-row scroll-reveal">
+                    <div class="split-img-container">
+                        <img src="About-2.jpg" alt="Sustainable, eco-friendly commercial printing paper stacks at GoWise Print in Norwich">
+                    </div>
+                    <div class="split-text">
+                        <h2>Our Commitment to Sustainability</h2>
+                        <p>In an industry driven by paper and ink, we take our environmental impact seriously. We operate with a "precision first" mentality; by optimizing our sheet usage (printing to custom 320x450mm and 450x640mm sizes) and utilizing high-efficiency, low-waste digital technologies, we minimize paper scrap and ink waste.</p>
+                        <p>We are committed to responsible sourcing and continuously refining our workflows to ensure that quality production and environmental mindfulness go hand-in-hand.</p>
+                        <img src="sustainibility-icon.svg" alt="Sustainable printing practices icon" class="section-icon">
+                    </div>
+                </article>
+
+                <!-- Split Row 3: Print Partner -->
+                <article id="partner" class="split-row scroll-reveal">
+                    <div class="split-img-container">
+                        <img src="About-3.jpg" alt="The expert GoWise Print team working with in-house book binding equipment in Norwich">
+                    </div>
+                    <div class="split-text">
+                        <h2>Your Print Partner in Norfolk</h2>
+                        <p>We aren't just machine operators; we are your technical partners. When you work with GoWise, you aren't dealing with an automated upload portal—you are working with a local team that knows the difference between a square back fold and PUR binding.</p>
+                        <p>We are always happy to discuss your project requirements over the phone or in person at our Norwich facility.</p>
+                        <img src="team-icon.svg" alt="Print team experts icon" class="section-icon">
                     </div>
                 </article>
 
@@ -614,7 +641,6 @@
                 </div>
             </div>
         </section>
-
         <!-- Remaining Split Rows Section (Light Grey Background) -->
         <section class="bg-light">
             <div class="content-section" style="padding: 0;">
