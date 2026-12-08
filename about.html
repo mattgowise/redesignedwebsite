@@ -316,6 +316,106 @@
         .form-group textarea { resize: vertical; min-height: 120px; }
         .form-group input:focus, .form-group textarea:focus { border-color: var(--gowise-magenta); outline: none; }
 
+        /* Meet The Team Section */
+        .team-section {
+            background-color: #fcfcfc;
+            width: 100%;
+            padding: 80px 0;
+            scroll-margin-top: 100px;
+        }
+        .team-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        .team-intro {
+            margin-bottom: 50px;
+        }
+        .team-intro h2 {
+            font-size: 36px;
+            color: var(--gowise-magenta);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .team-intro p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 20px;
+        }
+        .team-intro p:last-child {
+            margin-bottom: 0;
+        }
+        .team-avatars {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        .team-avatar-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            border-radius: 50%;
+            width: 145px;
+            height: 145px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            opacity: 0.8;
+        }
+        .team-avatar-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+        }
+        .team-avatar-btn:hover,
+        .team-avatar-btn:focus-visible,
+        .team-avatar-btn.active {
+            opacity: 1;
+            transform: scale(1.06);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15), 0 0 0 3px var(--gowise-magenta);
+            outline: none;
+        }
+        .team-spotlight {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 50px;
+            align-items: start;
+            transition: opacity 0.25s ease;
+        }
+        .team-spotlight.fading {
+            opacity: 0;
+        }
+        .team-spotlight-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .team-spotlight-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .team-spotlight-bio h3 {
+            font-size: 32px;
+            color: var(--gowise-magenta);
+            margin-bottom: 18px;
+        }
+        .team-spotlight-bio p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 0;
+        }
+
        /* --- RESPONSIVE BREAKPOINTS --- */
         @media (max-width: 1050px) {
             .mobile-break { display: block; }
@@ -356,6 +456,12 @@
             .split-row { grid-template-columns: 1fr; margin-bottom: 50px; gap: 40px; }
             .split-row:nth-child(even) .split-text { order: 0; } 
             
+            .team-avatars { gap: 15px; }
+            .team-avatar-btn { width: 95px; height: 95px; }
+            .team-spotlight { grid-template-columns: 1fr; gap: 30px; text-align: left; }
+            .team-spotlight-img { max-width: 240px; margin: 0 auto; }
+            .team-spotlight-bio h3 { text-align: center; }
+
             .blog-grid { grid-template-columns: 1fr; }
             
             .footer-header h2 { font-size: 26px; }
@@ -464,6 +570,55 @@
                     </div>
                 </article>
 
+            </div>
+        </section>
+
+        <!-- Meet The Team Section -->
+        <section id="team" class="team-section">
+            <div class="team-container scroll-reveal">
+                <div class="team-intro">
+                    <h2>Meet The Team</h2>
+                    <p>Founders Joyce and Ken Gorvin remain partners in Gowise and although no longer present in the day to day running of the company, are always on hand to offer their opinion and experience.</p>
+                    <p>Ken began his training as a printer in 1957 and has mentored both Jason and Liam in both litho printing (including spot colour printing and mixing inks by eye) and also letterpress printing where there remains a requirement for die cutting and creasing.</p>
+                    <p>Perfectly complementing Ken’s extensive print knowledge, Joyce’s instinctive business acumen ensured immediate success in the early days and set the bar for the long-term stability of the company. Joyce handled all the non-printing aspects of the company from customer liaison to book-keeping (which she still does today) and passed her experience on to her son when he successfully joined his parents at Gowise in the early 90's.</p>
+                </div>
+
+                <!-- Team Member Thumbnails -->
+                <div class="team-avatars" role="tablist" aria-label="GoWise Team Members">
+                    <button type="button" class="team-avatar-btn active" data-member="nick" aria-label="View Nick's profile">
+                        <img src="images/Nick.png" alt="Nick">
+                    </button>
+                    <button type="button" class="team-avatar-btn" data-member="jason" aria-label="View Jason's profile">
+                        <img src="images/Jason.png" alt="Jason">
+                    </button>
+                    <button type="button" class="team-avatar-btn" data-member="liam" aria-label="View Liam's profile">
+                        <img src="images/Liam.png" alt="Liam">
+                    </button>
+                    <button type="button" class="team-avatar-btn" data-member="matt" aria-label="View Matt's profile">
+                        <img src="images/Matt.png" alt="Matt">
+                    </button>
+                    <button type="button" class="team-avatar-btn" data-member="cody" aria-label="View Cody's profile">
+                        <img src="images/Cody.png" alt="Cody">
+                    </button>
+                </div>
+
+                <!-- Large Featured Portrait & Bio -->
+                <div class="team-spotlight" id="teamSpotlight">
+                    <div class="team-spotlight-img">
+                        <img id="spotlightImg" src="images/Nick.png" alt="Nick">
+                    </div>
+                    <div class="team-spotlight-bio">
+                        <h3 id="spotlightName">Nick</h3>
+                        <p id="spotlightBio">Joined in 1991 and is the third partner in the company. Nick mirrored the position of his mother when he joined and remains responsible for the day to day running of Gowise. He operates a very much “hands on” approach and is active in almost every process of the company including meeting existing and potential new clients, quoting, artwork, digital printing, finishing, invoicing and even deliveries.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Remaining Split Rows Section (Light Grey Background) -->
+        <section class="bg-light">
+            <div class="content-section" style="padding: 0;">
+
                 <!-- Split Row 2: Sustainability -->
                 <article id="sustainability" class="split-row scroll-reveal">
                     <div class="split-img-container">
@@ -477,8 +632,8 @@
                     </div>
                 </article>
 
-                <!-- Split Row 3: Team -->
-                <article id="team" class="split-row scroll-reveal">
+                <!-- Split Row 3: Print Partner -->
+                <article id="partner" class="split-row scroll-reveal">
                     <div class="split-img-container">
                         <img src="About-3.jpg" alt="The expert GoWise Print team working with in-house book binding equipment in Norwich">
                     </div>
@@ -762,6 +917,71 @@
                 .finally(() => { submitBtn.textContent = "Send Request"; submitBtn.disabled = false; });
             });
         }
+
+        // --- Meet The Team Hover & Tap Switcher ---
+        const teamData = {
+            nick: {
+                name: "Nick",
+                img: "images/Nick.png",
+                bio: "Joined in 1991 and is the third partner in the company. Nick mirrored the position of his mother when he joined and remains responsible for the day to day running of Gowise. He operates a very much “hands on” approach and is active in almost every process of the company including meeting existing and potential new clients, quoting, artwork, digital printing, finishing, invoicing and even deliveries."
+            },
+            jason: {
+                name: "Jason",
+                img: "images/Jason.png",
+                bio: "Joined from school in 1989 as an apprentice and has effectively worked at Gowise longer than anyone! With an unrivalled skill set in printing and finishing, Jason trained under Ken as an apprentice and has ensured that Ken’s litho and letterpress printing skills are preserved for many years to come - but this is certainly not the limit of his talents. As Gowise has evolved, particularly in the expansion of their book finishing department, Jason has added to his print knowledge operating a range of bindery and print finishing equipment."
+            },
+            liam: {
+                name: "Liam",
+                img: "images/Liam.png",
+                bio: "Liam Blackwell is also a long standing employee joining in 2001 and has received the same level of training in litho and letterpress printing as Jason, together with training on our range of finishing equipment. With some excellent daily “banter” he and Jase efficiently process virtually all the litho production and finishing work between them, frequently swapping roles and equipment to ensure a sharing of knowledge and ongoing efficiencies."
+            },
+            matt: {
+                name: "Matt",
+                img: "images/Matt.png",
+                bio: "Matt, a very talented illustrator and artist running his own business, The Folklore Box, joins us with a wealth of experience in artwork and design having worked in the print industry for over 23 years and provides valuable support in graphic design and pre-press work here at Gowise. Matt has been a customer of Gowise for a few years for his Folklore Box printing and is a perfect fit for us part time (Monday to Wednesday) allowing him to further expand his own business. He is already picking up the nuances of digital printing and processing files for litho printing and is delighting Gowise clients with his artwork."
+            },
+            cody: {
+                name: "Cody",
+                img: "images/Cody.png",
+                bio: "Cody joined the team in 2014, claimed the visitors’ sofa as his own and has risen to head of customer relations. As one of our foremost company representatives he is responsible for a healthy amount of repeat business and customers insisting on collecting their own jobs to see him. Always first to the door to meet any visitor and very partial to ginger biscuits."
+            }
+        };
+
+        const avatarBtns = document.querySelectorAll('.team-avatar-btn');
+        const spotlight = document.getElementById('teamSpotlight');
+        const spotlightImg = document.getElementById('spotlightImg');
+        const spotlightName = document.getElementById('spotlightName');
+        const spotlightBio = document.getElementById('spotlightBio');
+        let activeMember = 'nick';
+        let fadeTimer;
+
+        const showTeamMember = (memberKey) => {
+            if (!teamData[memberKey] || memberKey === activeMember) return;
+            activeMember = memberKey;
+
+            avatarBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.member === memberKey);
+            });
+
+            clearTimeout(fadeTimer);
+            spotlight.classList.add('fading');
+
+            fadeTimer = setTimeout(() => {
+                const member = teamData[memberKey];
+                spotlightImg.src = member.img;
+                spotlightImg.alt = member.name;
+                spotlightName.textContent = member.name;
+                spotlightBio.textContent = member.bio;
+                spotlight.classList.remove('fading');
+            }, 150);
+        };
+
+        avatarBtns.forEach(btn => {
+            const key = btn.dataset.member;
+            btn.addEventListener('mouseenter', () => showTeamMember(key));
+            btn.addEventListener('click', () => showTeamMember(key));
+            btn.addEventListener('focus', () => showTeamMember(key));
+        });
     </script>
 </body>
 </html>
