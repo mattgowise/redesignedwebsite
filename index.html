@@ -449,7 +449,7 @@
         .team-overlay {
             --hub-size: 320px;
             --orbit-size: 130px;
-            --orbit-radius: 235px;
+            --orbit-radius: 265px;
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.78);
@@ -580,7 +580,7 @@
             width: 0;
             height: 0;
             transform: rotate(-90deg);
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .team-orbit-slot {
             position: absolute;
@@ -601,7 +601,7 @@
             cursor: pointer;
             border-radius: 50%;
             transform: translate(-50%, -50%) rotate(90deg);
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .team-orbit-inner {
             display: block;
@@ -644,11 +644,11 @@
         .team-orbit-layer.is-spread .team-orbit-arm[data-member="jason"] { transform: rotate(0deg); }
         .team-orbit-layer.is-spread .team-orbit-arm[data-member="jason"] .team-orbit-btn { transform: translate(-50%, -50%) rotate(0deg); }
 
-        .team-orbit-layer.is-spread .team-orbit-arm[data-member="matt"]  { transform: rotate(45deg); }
-        .team-orbit-layer.is-spread .team-orbit-arm[data-member="matt"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(-45deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="liam"]  { transform: rotate(45deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="liam"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(-45deg); }
 
-        .team-orbit-layer.is-spread .team-orbit-arm[data-member="liam"]  { transform: rotate(90deg); }
-        .team-orbit-layer.is-spread .team-orbit-arm[data-member="liam"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(-90deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="matt"]  { transform: rotate(90deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="matt"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(-90deg); }
 
         /* Bio Card (Guide .3 — clean white rounded box, no grey backdrop) */
         .team-bio-card {
@@ -1418,7 +1418,7 @@
             teamTimers.push(setTimeout(() => {
                 teamOrbitLayer.classList.add('interactive');
                 isTeamAnimating = false;
-            }, 920));
+            }, 1380));
         };
 
         const openTeamOverlay = () => {
@@ -1478,14 +1478,14 @@
             // 2. Fade out stacked small circles
             teamTimers.push(setTimeout(() => {
                 teamOrbitLayer.classList.remove('visible');
-            }, 600));
+            }, 1050));
 
             // 3. Fade selected portrait into the large circle and fade in bio card
             teamTimers.push(setTimeout(() => {
                 teamHub.classList.add('showing-member');
                 teamStage.classList.add('bio-open');
                 isTeamAnimating = false;
-            }, 780));
+            }, 1250));
         };
 
         const returnToTeamOrbit = () => {
