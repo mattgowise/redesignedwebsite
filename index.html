@@ -410,6 +410,356 @@
             background-color: var(--gowise-magenta);
         }
 
+        /* Meet The Team Floating Roundel */
+        .team-roundel {
+            position: fixed;
+            top: calc(65% + 105px);
+            right: 20px;
+            transform: translateY(-50%);
+            width: 90px;
+            height: 90px;
+            background-color: var(--gowise-pink);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s ease, background-color 0.3s ease, opacity 0.25s ease;
+            text-transform: uppercase;
+            line-height: 1.2;
+            border: none;
+            font-family: inherit;
+        }
+        .team-roundel:hover {
+            transform: translateY(-50%) scale(1.08);
+            background-color: var(--gowise-magenta);
+        }
+        .team-roundel.hidden-trigger {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Meet The Team Interactive Overlay */
+        .team-overlay {
+            --hub-size: 320px;
+            --orbit-size: 130px;
+            --orbit-radius: 235px;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .team-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .team-overlay-close {
+            position: fixed;
+            top: 24px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            font-size: 26px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10002;
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+        .team-overlay-close:hover {
+            background: var(--gowise-magenta);
+            border-color: var(--gowise-magenta);
+            transform: scale(1.08);
+        }
+
+        .team-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        /* Large Central Roundel (320px — matches previous About page large graphic) */
+        .team-hub {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: var(--hub-size);
+            height: var(--hub-size);
+            border-radius: 50%;
+            background-color: var(--gowise-magenta);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 3;
+            pointer-events: auto;
+            transform: translate(-50%, -50%);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+            will-change: transform;
+        }
+        .team-stage.bio-open .team-hub {
+            transform: translate(calc(-50% - min(250px, 26vw)), -50%);
+        }
+
+        .team-hub-label {
+            color: #fff;
+            font-size: 46px;
+            font-weight: 300;
+            line-height: 1.15;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            user-select: none;
+            transition: opacity 0.35s ease;
+        }
+        .team-hub.showing-member .team-hub-label {
+            opacity: 0;
+        }
+
+        .team-hub-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .team-hub.showing-member .team-hub-photo {
+            opacity: 1;
+        }
+
+        /* Orbiting Small Team Member Roundels (130px — matches previous About page thumbnails) */
+        .team-orbit-layer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .team-orbit-layer.visible {
+            opacity: 1;
+        }
+        .team-orbit-layer.interactive .team-orbit-btn {
+            pointer-events: auto;
+        }
+
+        .team-orbit-arm {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            transform: rotate(-90deg);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .team-orbit-slot {
+            position: absolute;
+            top: 0;
+            left: var(--orbit-radius);
+            width: 0;
+            height: 0;
+        }
+        .team-orbit-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: var(--orbit-size);
+            height: var(--orbit-size);
+            border: none;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(90deg);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .team-orbit-inner {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .team-orbit-btn:hover .team-orbit-inner,
+        .team-orbit-btn:focus-visible .team-orbit-inner {
+            transform: scale(1.08);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 3px var(--gowise-magenta);
+        }
+        .team-orbit-btn:focus-visible {
+            outline: none;
+        }
+        .team-orbit-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Stacking order when all 5 start at top (Nick on top) */
+        .team-orbit-arm[data-member="nick"]  { z-index: 5; }
+        .team-orbit-arm[data-member="cody"]  { z-index: 4; }
+        .team-orbit-arm[data-member="jason"] { z-index: 3; }
+        .team-orbit-arm[data-member="matt"]  { z-index: 2; }
+        .team-orbit-arm[data-member="liam"]  { z-index: 1; }
+
+        /* Spread positions around the right semicircle matching Guide .2 */
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="nick"]  { transform: rotate(-90deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="nick"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(90deg); }
+
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="cody"]  { transform: rotate(-45deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="cody"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(45deg); }
+
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="jason"] { transform: rotate(0deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="jason"] .team-orbit-btn { transform: translate(-50%, -50%) rotate(0deg); }
+
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="matt"]  { transform: rotate(45deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="matt"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(-45deg); }
+
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="liam"]  { transform: rotate(90deg); }
+        .team-orbit-layer.is-spread .team-orbit-arm[data-member="liam"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(-90deg); }
+
+        /* Bio Card (Guide .3 — clean white rounded box, no grey backdrop) */
+        .team-bio-card {
+            position: fixed;
+            top: 50%;
+            left: calc(50% + 40px);
+            transform: translate(-50%, -50%) scale(0.96);
+            width: min(740px, 88vw);
+            min-height: 290px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 42px 54px 42px 270px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .team-stage.bio-open .team-bio-card {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: auto;
+        }
+
+        .team-bio-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--gowise-magenta);
+            background: #ffffff;
+            color: var(--gowise-magenta);
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        .team-bio-close:hover {
+            background: var(--gowise-magenta);
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .team-bio-card h3 {
+            font-size: 32px;
+            font-weight: 400;
+            color: var(--gowise-magenta);
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .team-bio-card p {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #444;
+            margin: 0;
+        }
+
+        /* Responsive scaling for smaller desktop heights & mobile screens */
+        @media (max-height: 700px) {
+            .team-overlay {
+                --hub-size: 250px;
+                --orbit-size: 104px;
+                --orbit-radius: 190px;
+            }
+            .team-hub-label { font-size: 36px; }
+        }
+        @media (max-width: 900px) {
+            .team-roundel {
+                top: auto;
+                bottom: 20px;
+                right: 16px;
+                transform: none;
+                width: 78px;
+                height: 78px;
+                font-size: 12px;
+            }
+            .team-roundel:hover {
+                transform: scale(1.08);
+            }
+            .team-overlay {
+                --hub-size: 200px;
+                --orbit-size: 86px;
+                --orbit-radius: 155px;
+            }
+            .team-hub-label { font-size: 28px; }
+            .team-stage.bio-open .team-hub {
+                transform: translate(-50%, calc(-50% - 175px));
+            }
+            .team-bio-card {
+                left: 50%;
+                top: calc(50% + 55px);
+                width: 90vw;
+                min-height: auto;
+                max-height: 55vh;
+                overflow-y: auto;
+                padding: 95px 26px 28px 26px;
+                text-align: center;
+            }
+            .team-bio-card p { text-align: left; font-size: 15px; }
+        }
+
         /* Modal CSS */
         .modal-overlay { 
             position: fixed !important; 
@@ -586,7 +936,6 @@
                         <li><a href="about.html#history">Our History</a></li>
                         <li><a href="about.html#sustainability">Sustainability</a></li>
                         <li><a href="about.html#insights">Print Insights</a></li>
-                        <li><a href="about.html#team">The GoWise Team</a></li>
                     </ul>
                 </li>
                 <li><a href="news.html">NEWS</a></li>
@@ -728,6 +1077,69 @@
 
     <div class="quote-roundel" id="quoteRoundel">
         <span>Get a<br>Quote</span>
+    </div>
+
+    <button type="button" class="team-roundel" id="teamRoundel" aria-label="Meet the Team">
+        <span>Meet<br>the<br>Team</span>
+    </button>
+
+    <!-- Meet The Team Interactive Overlay -->
+    <div class="team-overlay" id="teamOverlay" aria-hidden="true">
+        <button type="button" class="team-overlay-close" id="closeTeamOverlay" aria-label="Close Meet the Team">&times;</button>
+
+        <div class="team-stage" id="teamStage">
+            <!-- Orbiting Team Member Roundels (start stacked at top, Nick on top) -->
+            <div class="team-orbit-layer" id="teamOrbitLayer">
+                <div class="team-orbit-arm" data-member="nick">
+                    <div class="team-orbit-slot">
+                        <button type="button" class="team-orbit-btn" data-member="nick" aria-label="Meet Nick">
+                            <span class="team-orbit-inner"><img src="images/Nick.png" alt="Nick"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="team-orbit-arm" data-member="cody">
+                    <div class="team-orbit-slot">
+                        <button type="button" class="team-orbit-btn" data-member="cody" aria-label="Meet Cody">
+                            <span class="team-orbit-inner"><img src="images/Cody.png" alt="Cody"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="team-orbit-arm" data-member="jason">
+                    <div class="team-orbit-slot">
+                        <button type="button" class="team-orbit-btn" data-member="jason" aria-label="Meet Jason">
+                            <span class="team-orbit-inner"><img src="images/Jason.png" alt="Jason"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="team-orbit-arm" data-member="matt">
+                    <div class="team-orbit-slot">
+                        <button type="button" class="team-orbit-btn" data-member="matt" aria-label="Meet Matt">
+                            <span class="team-orbit-inner"><img src="images/Matt.png" alt="Matt"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="team-orbit-arm" data-member="liam">
+                    <div class="team-orbit-slot">
+                        <button type="button" class="team-orbit-btn" data-member="liam" aria-label="Meet Liam">
+                            <span class="team-orbit-inner"><img src="images/Liam.png" alt="Liam"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio Text Card (fades in when a member is clicked) -->
+            <div class="team-bio-card" id="teamBioCard">
+                <button type="button" class="team-bio-close" id="closeTeamBio" aria-label="Back to team">&times;</button>
+                <h3 id="teamBioName"></h3>
+                <p id="teamBioText"></p>
+            </div>
+
+            <!-- Central Large Roundel (expands from Meet the Team button, then displays selected portrait) -->
+            <div class="team-hub" id="teamHub">
+                <span class="team-hub-label">Meet<br>the<br>Team</span>
+                <img class="team-hub-photo" id="teamHubPhoto" src="" alt="">
+            </div>
+        </div>
     </div>
 
     <div class="modal-overlay" id="quoteModal" style="display: none;">
@@ -936,6 +1348,196 @@
                 submitBtn.textContent = "Send Request";
                 submitBtn.disabled = false;
             });
+        });
+
+        // --- Meet The Team Interactive Roundel & Orbit Animation ---
+        const teamData = {
+            nick: {
+                name: "Nick",
+                img: "images/Nick.png",
+                bio: "Joined in 1991 and is the third partner in the company. Nick mirrored the position of his mother when he joined and remains responsible for the day to day running of Gowise. He operates a very much “hands on” approach and is active in almost every process of the company including meeting existing and potential new clients, quoting, artwork, digital printing, finishing, invoicing and even deliveries."
+            },
+            cody: {
+                name: "Cody",
+                img: "images/Cody.png",
+                bio: "Cody joined the team in 2014, claimed the visitors’ sofa as his own and has risen to head of customer relations. As one of our foremost company representatives he is responsible for a healthy amount of repeat business and customers insisting on collecting their own jobs to see him. Always first to the door to meet any visitor and very partial to ginger biscuits."
+            },
+            jason: {
+                name: "Jason",
+                img: "images/Jason.png",
+                bio: "Joined from school in 1989 as an apprentice and has effectively worked at Gowise longer than anyone! With an unrivalled skill set in printing and finishing, Jason trained under Ken as an apprentice and has ensured that Ken’s litho and letterpress printing skills are preserved for many years to come - but this is certainly not the limit of his talents. As Gowise has evolved, particularly in the expansion of their book finishing department, Jason has added to his print knowledge operating a range of bindery and print finishing equipment."
+            },
+            matt: {
+                name: "Matt",
+                img: "images/Matt.png",
+                bio: "Matt, a very talented illustrator and artist running his own business, The Folklore Box, joins us with a wealth of experience in artwork and design having worked in the print industry for over 23 years and provides valuable support in graphic design and pre-press work here at Gowise. Matt has been a customer of Gowise for a few years for his Folklore Box printing and is a perfect fit for us part time (Monday to Wednesday) allowing him to further expand his own business. He is already picking up the nuances of digital printing and processing files for litho printing and is delighting Gowise clients with his artwork."
+            },
+            liam: {
+                name: "Liam",
+                img: "images/Liam.png",
+                bio: "Liam Blackwell is also a long standing employee joining in 2001 and has received the same level of training in litho and letterpress printing as Jason, together with training on our range of finishing equipment. With some excellent daily “banter” he and Jase efficiently process virtually all the litho production and finishing work between them, frequently swapping roles and equipment to ensure a sharing of knowledge and ongoing efficiencies."
+            }
+        };
+
+        const teamRoundel = document.getElementById('teamRoundel');
+        const teamOverlay = document.getElementById('teamOverlay');
+        const closeTeamOverlayBtn = document.getElementById('closeTeamOverlay');
+        const teamStage = document.getElementById('teamStage');
+        const teamHub = document.getElementById('teamHub');
+        const teamHubPhoto = document.getElementById('teamHubPhoto');
+        const teamOrbitLayer = document.getElementById('teamOrbitLayer');
+        const closeTeamBioBtn = document.getElementById('closeTeamBio');
+        const teamBioName = document.getElementById('teamBioName');
+        const teamBioText = document.getElementById('teamBioText');
+        const orbitBtns = document.querySelectorAll('.team-orbit-btn');
+
+        let teamTimers = [];
+        let isTeamAnimating = false;
+
+        const clearTeamTimers = () => {
+            teamTimers.forEach(t => clearTimeout(t));
+            teamTimers = [];
+        };
+
+        const runOrbitSpread = () => {
+            clearTeamTimers();
+            isTeamAnimating = true;
+
+            // Ensure avatars start stacked at top (Nick on top), hidden
+            teamOrbitLayer.classList.remove('is-spread', 'interactive', 'visible');
+            void teamOrbitLayer.offsetWidth; // Force reflow
+
+            // 1. Fade in stacked at the top position
+            teamOrbitLayer.classList.add('visible');
+
+            // 2. Animate around the circle into final positions
+            teamTimers.push(setTimeout(() => {
+                teamOrbitLayer.classList.add('is-spread');
+            }, 260));
+
+            teamTimers.push(setTimeout(() => {
+                teamOrbitLayer.classList.add('interactive');
+                isTeamAnimating = false;
+            }, 920));
+        };
+
+        const openTeamOverlay = () => {
+            clearTeamTimers();
+            isTeamAnimating = true;
+
+            // Reset states
+            teamStage.classList.remove('bio-open');
+            teamHub.classList.remove('showing-member');
+            teamOrbitLayer.classList.remove('visible', 'is-spread', 'interactive');
+
+            // Measure resting roundel position so hub starts directly on top of it
+            const rect = teamRoundel.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2 - window.innerWidth / 2;
+            const startY = rect.top + rect.height / 2 - window.innerHeight / 2;
+
+            teamOverlay.style.display = 'flex';
+            teamOverlay.setAttribute('aria-hidden', 'false');
+
+            const hubSize = teamHub.offsetWidth || 320;
+            const startScale = rect.width / hubSize;
+
+            // Place hub at button's exact position/size without transition
+            teamHub.style.transition = 'none';
+            teamHub.style.transform = `translate(calc(-50% + ${startX}px), calc(-50% + ${startY}px)) scale(${startScale})`;
+            teamRoundel.classList.add('hidden-trigger');
+
+            // Force reflow then animate to centre & full size
+            void teamHub.offsetWidth;
+            teamHub.style.transition = '';
+
+            requestAnimationFrame(() => {
+                teamOverlay.classList.add('active');
+                teamHub.style.transform = '';
+            });
+
+            // Once hub reaches centre & full size, fade in and spread the team circles
+            teamTimers.push(setTimeout(() => {
+                runOrbitSpread();
+            }, 560));
+        };
+
+        const selectTeamMember = (memberKey) => {
+            if (isTeamAnimating || !teamData[memberKey]) return;
+            clearTeamTimers();
+            isTeamAnimating = true;
+
+            const member = teamData[memberKey];
+            teamHubPhoto.src = member.img;
+            teamHubPhoto.alt = member.name;
+            teamBioName.textContent = member.name;
+            teamBioText.textContent = member.bio;
+
+            // 1. Retract small circles in reverse back to the top stack
+            teamOrbitLayer.classList.remove('interactive', 'is-spread');
+
+            // 2. Fade out stacked small circles
+            teamTimers.push(setTimeout(() => {
+                teamOrbitLayer.classList.remove('visible');
+            }, 600));
+
+            // 3. Fade selected portrait into the large circle and fade in bio card
+            teamTimers.push(setTimeout(() => {
+                teamHub.classList.add('showing-member');
+                teamStage.classList.add('bio-open');
+                isTeamAnimating = false;
+            }, 780));
+        };
+
+        const returnToTeamOrbit = () => {
+            if (isTeamAnimating) return;
+            clearTeamTimers();
+            isTeamAnimating = true;
+
+            // Fade out bio card & member photo, slide hub back to centre, fade MEET THE TEAM text back in
+            teamStage.classList.remove('bio-open');
+            teamHub.classList.remove('showing-member');
+
+            // Re-run the stacked fade-in and circular spread animation
+            teamTimers.push(setTimeout(() => {
+                runOrbitSpread();
+            }, 480));
+        };
+
+        const closeTeamOverlay = () => {
+            clearTeamTimers();
+            isTeamAnimating = false;
+            teamOverlay.classList.remove('active');
+            teamOverlay.setAttribute('aria-hidden', 'true');
+            teamOrbitLayer.classList.remove('visible', 'is-spread', 'interactive');
+            teamStage.classList.remove('bio-open');
+            teamHub.classList.remove('showing-member');
+
+            teamTimers.push(setTimeout(() => {
+                teamOverlay.style.display = 'none';
+                teamRoundel.classList.remove('hidden-trigger');
+            }, 400));
+        };
+
+        if (teamRoundel) teamRoundel.addEventListener('click', openTeamOverlay);
+        if (closeTeamBioBtn) closeTeamBioBtn.addEventListener('click', returnToTeamOrbit);
+        if (closeTeamOverlayBtn) closeTeamOverlayBtn.addEventListener('click', closeTeamOverlay);
+
+        orbitBtns.forEach(btn => {
+            btn.addEventListener('click', () => selectTeamMember(btn.dataset.member));
+        });
+
+        // Close entire overlay if clicking the dark backdrop or pressing Escape
+        if (teamOverlay) {
+            teamOverlay.addEventListener('click', (e) => {
+                if (e.target === teamOverlay || e.target === teamStage) {
+                    closeTeamOverlay();
+                }
+            });
+        }
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && teamOverlay && teamOverlay.classList.contains('active')) {
+                closeTeamOverlay();
+            }
         });
     </script>
 </body>
