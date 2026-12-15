@@ -436,6 +436,150 @@
         .form-group textarea { resize: vertical; min-height: 120px; }
         .form-group input:focus, .form-group textarea:focus { border-color: var(--gowise-magenta); outline: none; }
 
+        /* --- Smart Project Brief Modal --- */
+        .modal-content.brief-modal {
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 35px;
+        }
+        .brief-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .brief-progress::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e5e5;
+            z-index: 1;
+        }
+        .progress-step {
+            position: relative;
+            z-index: 2;
+            background: #fff;
+            padding: 0 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+        }
+        .progress-step span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            margin: 0 auto 5px;
+            border-radius: 50%;
+            background: #e5e5e5;
+            color: #666;
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+        .progress-step.active span { background: var(--gowise-magenta); color: #fff; }
+        .progress-step.active { color: var(--header-dark); }
+        .progress-step.completed span { background: var(--gowise-cyan); color: #fff; }
+
+        .brief-step { display: none; animation: fadeInStep 0.3s ease; }
+        .brief-step.active { display: block; }
+        @keyframes fadeInStep {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .project-type-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .type-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+            background: #fff;
+        }
+        .type-card:hover {
+            border-color: var(--gowise-cyan);
+            background: #f9fdff;
+        }
+        .type-card.selected {
+            border-color: var(--gowise-magenta);
+            background: #fff5ff;
+            box-shadow: 0 4px 12px rgba(255, 0, 255, 0.12);
+        }
+        .type-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--header-dark);
+            margin-bottom: 4px;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .type-card p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .brief-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .brief-modal select,
+        .brief-modal input,
+        .brief-modal textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fff;
+            transition: border-color 0.3s;
+        }
+        .brief-modal textarea { min-height: 90px; }
+        .brief-modal select:focus,
+        .brief-modal input:focus,
+        .brief-modal textarea:focus {
+            border-color: var(--gowise-magenta);
+            outline: none;
+        }
+
+        .brief-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .brief-nav .btn { margin-top: 0; }
+        .brief-nav .btn-back {
+            background: transparent;
+            color: #555;
+            border: 1px solid #ccc;
+        }
+        .brief-nav .btn-back:hover {
+            background: #f2f2f2;
+            color: #222;
+            transform: none;
+        }
+
+        @media (max-width: 600px) {
+            .project-type-grid, .brief-row { grid-template-columns: 1fr; }
+            .modal-content.brief-modal { padding: 25px 20px; }
+        }
+
         /* Footer */
         footer { 
             background: var(--header-dark); 
@@ -822,29 +966,220 @@
         </section>
     </main>
 
-    <!-- Quote Request Modal Window -->
-    <div class="modal-overlay" id="quoteModal">
-        <div class="modal-content">
-            <span class="close-modal" id="closeModal">&times;</span>
-            <h3>Request a Quote</h3>
-            
+    <!-- Smart Project Brief Modal Window -->
+    <div class="modal-overlay" id="quoteModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
+        <div class="modal-content brief-modal">
+            <span class="close-modal" id="closeModal" aria-label="Close">&times;</span>
+            <h3 id="briefModalTitle" style="margin-bottom: 6px;">Start a Project Brief</h3>
+            <p style="font-size: 14px; margin-bottom: 20px;">Tell us a few quick details so our team can send an accurate quote.</p>
+
+            <!-- Progress Indicator -->
+            <div class="brief-progress" id="briefProgress">
+                <div class="progress-step active" data-step="1"><span>1</span>Project</div>
+                <div class="progress-step" data-step="2"><span>2</span>Specs</div>
+                <div class="progress-step" data-step="3"><span>3</span>Contact</div>
+            </div>
+
             <!-- Web3Forms API Submission Form -->
             <form id="asyncQuoteForm">
                 <input type="hidden" name="access_key" value="3c30689d-ea16-4629-92a1-5737b09d6f4c">
-                
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <input type="hidden" name="subject" id="briefSubject" value="New Project Brief - GoWise Print">
+                <input type="hidden" name="Project Category" id="selectedCategory" value="">
+
+                <!-- STEP 1: Choose Project Type -->
+                <div class="brief-step active" data-step="1">
+                    <div class="project-type-grid">
+                        <button type="button" class="type-card" data-category="Book / Zine Binding">
+                            <h4>Book, Zine or Catalogue</h4>
+                            <p>PUR paperback, square-back, or wire-o bound publications.</p>
+                        </button>
+                        <button type="button" class="type-card" data-category="Commercial Print">
+                            <h4>Commercial Print</h4>
+                            <p>Brochures, flyers, stationery, art prints &amp; Pantone litho.</p>
+                        </button>
+                        <button type="button" class="type-card" data-category="Trade Print & Finishing">
+                            <h4>Trade &amp; Finishing</h4>
+                            <p>Overflow litho/digital capacity or in-house trade binding.</p>
+                        </button>
+                        <button type="button" class="type-card" data-category="Design & General Enquiry">
+                            <h4>Design / Not Sure Yet</h4>
+                            <p>Artwork setup, pre-press advice, or a bespoke print idea.</p>
+                        </button>
+                    </div>
+                    <p id="step1Error" style="color: #d62f8a; font-size: 13px; display: none; margin-bottom: 10px;">Please select a project type to continue.</p>
+                    <div class="brief-nav" style="justify-content: flex-end;">
+                        <button type="button" class="btn" id="nextToStep2">Next: Specifications &rarr;</button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+
+                <!-- STEP 2: Dynamic Specifications -->
+                <div class="brief-step" data-step="2">
+
+                    <!-- 2A: Book / Zine Binding -->
+                    <div class="spec-group" data-for="Book / Zine Binding" style="display:none;">
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="bookSize">Finished Size</label>
+                                <select id="bookSize" name="Finished Size">
+                                    <option value="A5 (148 x 210mm)">A5 (148 x 210mm)</option>
+                                    <option value="A4 (210 x 297mm)">A4 (210 x 297mm)</option>
+                                    <option value="210 x 210mm Square">210 x 210mm Square</option>
+                                    <option value="Custom Size (details in notes)">Custom Size</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookBinding">Binding Style</label>
+                                <select id="bookBinding" name="Binding Style">
+                                    <option value="PUR Perfect Binding">PUR Perfect Binding</option>
+                                    <option value="Square-Back Fold & Staple">Square-Back Fold &amp; Staple</option>
+                                    <option value="Wire-O Binding">Wire-O Binding</option>
+                                    <option value="Saddle Stitched / Unsure">Saddle Stitched / Advise Me</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="bookPages">Approx. Page Count (inc. cover)</label>
+                                <input type="text" id="bookPages" name="Page Count" placeholder="e.g. 48pp or 120pp">
+                            </div>
+                            <div class="form-group">
+                                <label for="bookQty">Quantity</label>
+                                <input type="number" id="bookQty" name="Quantity" min="1" placeholder="e.g. 250">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookStock">Preferred Paper / Cover Stock</label>
+                            <input type="text" id="bookStock" name="Paper & Cover Stock" placeholder="e.g. 300gsm matt laminated cover, 130gsm silk inner (or 'Advise me')">
+                        </div>
+                    </div>
+
+                    <!-- 2B: Commercial Print -->
+                    <div class="spec-group" data-for="Commercial Print" style="display:none;">
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="commItem">Print Item</label>
+                                <select id="commItem" name="Print Item">
+                                    <option value="Flyers / Leaflets">Flyers / Leaflets</option>
+                                    <option value="Brochures / Folded">Folded Brochures</option>
+                                    <option value="Business Cards / Stationery">Business Cards / Stationery</option>
+                                    <option value="Art Prints / Posters">Art Prints / Posters</option>
+                                    <option value="Other Commercial Print">Other (specify in notes)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="commSize">Finished Size</label>
+                                <select id="commSize" name="Finished Size">
+                                    <option value="A6">A6</option>
+                                    <option value="A5">A5</option>
+                                    <option value="A4">A4</option>
+                                    <option value="A3 / SRA3">A3 / SRA3</option>
+                                    <option value="Custom Size">Custom Size</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="commQty">Quantity</label>
+                                <input type="number" id="commQty" name="Quantity" min="1" placeholder="e.g. 1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="commInk">Ink / Colour Requirement</label>
+                                <select id="commInk" name="Ink Requirement">
+                                    <option value="Full Colour CMYK">Full Colour (CMYK)</option>
+                                    <option value="5-Colour Digital (Expanded Gamut / Specialty)">5-Colour Digital (Fujifilm 5UPER COLOUR)</option>
+                                    <option value="Pantone Spot Colour (Litho)">Pantone Spot Colour (Litho)</option>
+                                    <option value="Black & White">Black &amp; White</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="commStock">Paper Stock &amp; Finishing</label>
+                            <input type="text" id="commStock" name="Stock & Finishing" placeholder="e.g. 170gsm silk, folded, or 350gsm uncoated">
+                        </div>
+                    </div>
+
+                    <!-- 2C: Trade & Finishing -->
+                    <div class="spec-group" data-for="Trade Print & Finishing" style="display:none;">
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="tradeService">Trade Service Needed</label>
+                                <select id="tradeService" name="Trade Service">
+                                    <option value="Trade PUR Binding">Trade PUR Binding</option>
+                                    <option value="Trade Wire / Square-Back Binding">Trade Wire / Square-Back</option>
+                                    <option value="Trade Litho Print (up to 450x640mm)">Trade Litho Print</option>
+                                    <option value="Trade 5-Colour Digital Print">Trade 5-Colour Digital</option>
+                                    <option value="Laminating / General Finishing">Laminating / Finishing</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tradeQty">Run Length / Sheet Count</label>
+                                <input type="text" id="tradeQty" name="Run Length" placeholder="e.g. 2,500 copies">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tradeSpecs">Sheet Size, Stock &amp; Supply Details</label>
+                            <input type="text" id="tradeSpecs" name="Trade Specs" placeholder="e.g. Supplying flat SRA3 sheets, or GoWise to print & bind">
+                        </div>
+                    </div>
+
+                    <!-- 2D: Design / General -->
+                    <div class="spec-group" data-for="Design & General Enquiry" style="display:none;">
+                        <div class="form-group">
+                            <label for="designNeed">How can we help?</label>
+                            <select id="designNeed" name="Enquiry Type">
+                                <option value="Graphic Design & Layout">Graphic Design &amp; Layout</option>
+                                <option value="Artwork Pre-Press / CMYK Setup">Artwork Check &amp; Pre-Press Setup</option>
+                                <option value="Bespoke Print Advice">Bespoke Print Advice / Paper Recommendations</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="designQty">Rough Quantity (if known)</label>
+                            <input type="text" id="designQty" name="Estimated Quantity" placeholder="e.g. 100-500, or not sure yet">
+                        </div>
+                    </div>
+
+                    <div class="brief-nav">
+                        <button type="button" class="btn btn-back" id="backToStep1">&larr; Back</button>
+                        <button type="button" class="btn" id="nextToStep3">Next: Your Details &rarr;</button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="details">Project Details</label>
-                    <textarea id="details" name="details" placeholder="Please describe your printing needs (dimensions, quantity, paper stock, binding styles, etc.)...." required></textarea>
+
+                <!-- STEP 3: Contact & Artwork Status -->
+                <div class="brief-step" data-step="3">
+                    <div class="brief-row">
+                        <div class="form-group">
+                            <label for="briefName">Name *</label>
+                            <input type="text" id="briefName" name="Name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="briefEmail">Email Address *</label>
+                            <input type="email" id="briefEmail" name="Email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="brief-row">
+                        <div class="form-group">
+                            <label for="briefPhone">Phone (Optional)</label>
+                            <input type="tel" id="briefPhone" name="Phone" placeholder="01603 ...">
+                        </div>
+                        <div class="form-group">
+                            <label for="briefArtwork">Artwork Status</label>
+                            <select id="briefArtwork" name="Artwork Status">
+                                <option value="Print-ready PDF ready to send">Print-ready PDF ready to send</option>
+                                <option value="In progress / needs pre-press check">In progress / needs checking</option>
+                                <option value="Need GoWise design help">Need GoWise design help</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="briefNotes">Deadline &amp; Extra Notes</label>
+                        <textarea id="briefNotes" name="Deadline & Notes" rows="3" placeholder="Any target delivery date, Pantone codes, or special requests..."></textarea>
+                    </div>
+
+                    <div class="brief-nav">
+                        <button type="button" class="btn btn-back" id="backToStep2">&larr; Back</button>
+                        <button type="submit" class="btn" id="submitQuoteBtn">Send Project Brief</button>
+                    </div>
                 </div>
-                <button type="submit" class="btn" id="submitQuoteBtn" style="width: 100%;">Send Request</button>
             </form>
         </div>
     </div>
@@ -919,11 +1254,11 @@
 
         createObserver('.scroll-reveal', 'visible', 0.15);
 
-        // --- 4. Request Form & Success Modals Interactivity ---
+        // --- 4. Smart Project Brief & Success Modals Interactivity ---
         const navQuoteBtn = document.getElementById('navQuoteBtn'); // Desktop Nav btn
         const navQuoteBtnMobile = document.getElementById('navQuoteBtnMobile'); // Mobile Nav btn
-        const ctaQuoteBtn = document.getElementById('ctaQuoteBtn'); // New CTA quote btn
-        const contactTeamBtn = document.getElementById('contactTeamBtn'); // New Contact Team btn
+        const ctaQuoteBtn = document.getElementById('ctaQuoteBtn'); // CTA quote btn
+        const contactTeamBtn = document.getElementById('contactTeamBtn'); // Contact Team btn
         const quoteModal = document.getElementById('quoteModal');
         const closeModal = document.getElementById('closeModal');
         
@@ -933,6 +1268,75 @@
         const successModal = document.getElementById('successModal');
         const closeSuccessX = document.getElementById('closeSuccessX');
         const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+
+        const steps = document.querySelectorAll('.brief-step');
+        const progressSteps = document.querySelectorAll('.progress-step');
+        const typeCards = document.querySelectorAll('.type-card');
+        const specGroups = document.querySelectorAll('.spec-group');
+        const selectedCategoryInput = document.getElementById('selectedCategory');
+        const step1Error = document.getElementById('step1Error');
+
+        const showStep = (stepNum) => {
+            steps.forEach(s => s.classList.toggle('active', Number(s.dataset.step) === stepNum));
+            progressSteps.forEach(p => {
+                const pStep = Number(p.dataset.step);
+                p.classList.toggle('active', pStep === stepNum);
+                p.classList.toggle('completed', pStep < stepNum);
+            });
+        };
+
+        const disableAllSpecFields = () => {
+            specGroups.forEach(group => {
+                group.style.display = 'none';
+                group.querySelectorAll('input, select, textarea').forEach(field => {
+                    field.disabled = true;
+                });
+            });
+        };
+
+        const selectCategory = (category) => {
+            selectedCategoryInput.value = category;
+            step1Error.style.display = 'none';
+
+            typeCards.forEach(card => {
+                card.classList.toggle('selected', card.dataset.category === category);
+            });
+
+            specGroups.forEach(group => {
+                const isMatch = group.dataset.for === category;
+                group.style.display = isMatch ? 'block' : 'none';
+                group.querySelectorAll('input, select, textarea').forEach(field => {
+                    field.disabled = !isMatch;
+                });
+            });
+        };
+
+        const resetBriefForm = () => {
+            if (!asyncForm) return;
+            asyncForm.reset();
+            selectedCategoryInput.value = '';
+            typeCards.forEach(c => c.classList.remove('selected'));
+            disableAllSpecFields();
+            step1Error.style.display = 'none';
+            showStep(1);
+        };
+
+        disableAllSpecFields();
+
+        typeCards.forEach(card => {
+            card.addEventListener('click', () => selectCategory(card.dataset.category));
+        });
+
+        document.getElementById('nextToStep2').addEventListener('click', () => {
+            if (!selectedCategoryInput.value) {
+                step1Error.style.display = 'block';
+                return;
+            }
+            showStep(2);
+        });
+        document.getElementById('backToStep1').addEventListener('click', () => showStep(1));
+        document.getElementById('nextToStep3').addEventListener('click', () => showStep(3));
+        document.getElementById('backToStep2').addEventListener('click', () => showStep(2));
 
         // Reveal Form Modal Function
         const showQuoteModal = (e) => {
@@ -952,15 +1356,15 @@
             quoteModal.classList.remove('active');
             setTimeout(() => quoteModal.style.display = 'none', 400); 
         };
-        closeModal.addEventListener('click', hideQuoteModal);
+        if(closeModal) closeModal.addEventListener('click', hideQuoteModal);
 
         // Hide Success Modal Function
         const hideSuccessModal = () => {
             successModal.classList.remove('active');
             setTimeout(() => successModal.style.display = 'none', 400);
         };
-        closeSuccessX.addEventListener('click', hideSuccessModal);
-        closeSuccessBtn.addEventListener('click', hideSuccessModal);
+        if(closeSuccessX) closeSuccessX.addEventListener('click', hideSuccessModal);
+        if(closeSuccessBtn) closeSuccessBtn.addEventListener('click', hideSuccessModal);
 
         // Background click processing to close elements
         window.addEventListener('click', (e) => {
@@ -969,42 +1373,48 @@
         });
 
         // Asynchronous Messaging API Route Submission Processing (Web3Forms)
-        asyncForm.addEventListener('submit', function(e) {
-            e.preventDefault(); // Stop page routing/reloads
-            
-            // Set dynamic loading states
-            submitBtn.textContent = "Sending Request...";
-            submitBtn.disabled = true;
+        if(asyncForm) {
+            asyncForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Stop page routing/reloads
+                
+                const nameVal = document.getElementById('briefName').value.trim();
+                const catVal = selectedCategoryInput.value || 'General';
+                document.getElementById('briefSubject').value = `GoWise Project Brief: ${catVal} (${nameVal})`;
 
-            const formData = new FormData(asyncForm);
+                // Set dynamic loading states
+                submitBtn.textContent = "Sending Brief...";
+                submitBtn.disabled = true;
 
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            })
-            .then(async (response) => {
-                let json = await response.json();
-                if (response.status == 200) {
-                    // Step A: Close the entry form seamlessly
-                    hideQuoteModal();
-                    asyncForm.reset(); // Wipe inputs
-                    
-                    // Step B: Pop open the Confirmation Window overlay
-                    successModal.style.display = 'flex';
-                    setTimeout(() => successModal.classList.add('active'), 10);
-                } else {
-                    alert("Submission failed: " + json.message);
-                }
-            })
-            .catch(error => {
-                alert("Network error. Please confirm server connectivity or reach out directly to print@gowise.co.uk.");
-            })
-            .finally(() => {
-                // Restore primary CTA interface elements
-                submitBtn.textContent = "Send Request";
-                submitBtn.disabled = false;
+                const formData = new FormData(asyncForm);
+
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(async (response) => {
+                    let json = await response.json();
+                    if (response.status == 200) {
+                        // Step A: Close the entry form seamlessly
+                        hideQuoteModal();
+                        resetBriefForm(); // Wipe inputs & return to Step 1
+                        
+                        // Step B: Pop open the Confirmation Window overlay
+                        successModal.style.display = 'flex';
+                        setTimeout(() => successModal.classList.add('active'), 10);
+                    } else {
+                        alert("Submission failed: " + json.message);
+                    }
+                })
+                .catch(error => {
+                    alert("Network error. Please confirm server connectivity or reach out directly to print@gowise.co.uk.");
+                })
+                .finally(() => {
+                    // Restore primary CTA interface elements
+                    submitBtn.textContent = "Send Project Brief";
+                    submitBtn.disabled = false;
+                });
             });
-        });
+        }
     </script>
 </body>
 </html>
