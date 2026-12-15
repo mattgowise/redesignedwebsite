@@ -939,6 +939,42 @@
             transform: none;
         }
 
+        /* Direct Artwork Upload Box (Inside Success Modal) */
+        .upload-portal-box {
+            background: #f8f9fa;
+            border: 2px dashed var(--gowise-cyan);
+            border-radius: 6px;
+            padding: 18px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .upload-portal-box h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--header-dark);
+            margin-bottom: 6px;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .upload-portal-box p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .upload-portal-box .btn {
+            width: 100%;
+            margin-top: 0;
+            display: block;
+        }
+        .brief-artwork-hint {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
         @media (max-width: 600px) {
             .project-type-grid, .brief-row { grid-template-columns: 1fr; }
             .modal-content.brief-modal { padding: 25px 20px; }
@@ -1497,6 +1533,7 @@
                                 <option value="In progress / needs pre-press check">In progress / needs checking</option>
                                 <option value="Need GoWise design help">Need GoWise design help</option>
                             </select>
+                            <small class="brief-artwork-hint">Have files ready? You'll get our direct artwork upload link as soon as you send this brief.</small>
                         </div>
                     </div>
                     <div class="form-group">
@@ -1512,12 +1549,20 @@
             </form>
         </div>
     </div>
+    <!-- Submission Success & Direct Artwork Upload Pop-Up -->
     <div class="modal-overlay" id="successModal" style="display: none;">
-        <div class="modal-content" style="max-width: 420px; text-align: center;">
+        <div class="modal-content" style="max-width: 460px; text-align: center;">
             <span class="close-modal" id="closeSuccessX">&times;</span>
-            <h3 style="color: #00aae9; margin-bottom: 15px;">Thank You!</h3>
-            <p style="font-size: 18px; color: #444; margin-bottom: 25px;">Your quote request has been successfully submitted. Our production team will review your project details and get back to you shortly.</p>
-            <button type="button" class="btn box-1" id="closeSuccessBtn" style="width: 100%; color: #fff;">Close Window</button>
+            <h3 style="color: var(--gowise-cyan); margin-bottom: 10px;">Project Brief Sent!</h3>
+            <p style="font-size: 16px; color: #444; margin-bottom: 10px; line-height: 1.5;">Thanks for sending your specifications. Our Norwich team will review your brief and get back to you shortly.</p>
+
+            <div class="upload-portal-box">
+                <h4>Have Artwork Ready to Send?</h4>
+                <p>Skip email attachment limits—upload your print-ready PDFs or large artwork files directly to our pre-press team.</p>
+                <a href="https://wetransfer.com/?to=matt@gowise.co.uk" target="_blank" rel="noopener noreferrer" class="btn">Upload Artwork Files &rarr;</a>
+            </div>
+
+            <button type="button" class="btn" id="closeSuccessBtn" style="width: 100%; background-color: transparent; color: #555; border: 1px solid #ccc; margin-top: 0;">Close Window</button>
         </div>
     </div>
 
