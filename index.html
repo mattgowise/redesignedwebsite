@@ -650,6 +650,18 @@
         .team-orbit-layer.is-spread .team-orbit-arm[data-member="matt"]  { transform: rotate(90deg); }
         .team-orbit-layer.is-spread .team-orbit-arm[data-member="matt"]  .team-orbit-btn { transform: translate(-50%, -50%) rotate(-90deg); }
 
+        /* Retract clockwise into the bottom graphic position */
+        .team-orbit-layer.is-retracting .team-orbit-arm {
+            transform: rotate(90deg);
+        }
+        .team-orbit-layer.is-retracting .team-orbit-btn {
+            transform: translate(-50%, -50%) rotate(-90deg);
+        }
+        .team-orbit-layer.no-transition .team-orbit-arm,
+        .team-orbit-layer.no-transition .team-orbit-btn {
+            transition: none !important;
+        }
+
         /* Bio Card (Guide .3 — clean white rounded box, no grey backdrop) */
         .team-bio-card {
             position: fixed;
@@ -1403,8 +1415,11 @@
             clearTeamTimers();
             isSelectingMember = false;
 
-            // Ensure avatars start stacked at top (Nick on top), hidden
-            teamOrbitLayer.classList.remove('is-spread', 'visible');
+            // Snap avatars instantly back to top stack (Nick on top) while hidden
+            teamOrbitLayer.classList.add('no-transition');
+            teamOrbitLayer.classList.remove('is-spread', 'is-retracting', 'visible');
+            void teamOrbitLayer.offsetWidth; // Force reflow
+            teamOrbitLayer.classList.remove('no-transition');
             void teamOrbitLayer.offsetWidth; // Force reflow
 
             // 1. Fade in stacked at the top position
@@ -1423,7 +1438,7 @@
             // Reset states
             teamStage.classList.remove('bio-open');
             teamHub.classList.remove('showing-member');
-            teamOrbitLayer.classList.remove('visible', 'is-spread');
+            teamOrbitLayer.classList.remove('visible', 'is-spread', 'is-retracting');
 
             // Measure resting roundel position so hub starts directly on top of it
             const rect = teamRoundel.getBoundingClientRect();
@@ -1467,8 +1482,9 @@
             teamBioName.textContent = member.name;
             teamBioText.textContent = member.bio;
 
-            // 1. Retract small circles in reverse back to the top stack
+            // 1. Retract small circles clockwise into the bottom graphic
             teamOrbitLayer.classList.remove('is-spread');
+            teamOrbitLayer.classList.add('is-retracting');
 
             // 2. Fade out stacked small circles
             teamTimers.push(setTimeout(() => {
@@ -1502,7 +1518,7 @@
             isSelectingMember = false;
             teamOverlay.classList.remove('active');
             teamOverlay.setAttribute('aria-hidden', 'true');
-            teamOrbitLayer.classList.remove('visible', 'is-spread');
+            teamOrbitLayer.classList.remove('visible', 'is-spread', 'is-retracting');
             teamStage.classList.remove('bio-open');
             teamHub.classList.remove('showing-member');
 
