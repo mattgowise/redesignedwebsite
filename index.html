@@ -381,39 +381,10 @@
         .map-container { flex: 0 0 400px; height: 300px; background: #ddd; border-radius: 4px; overflow: hidden; }
         .map-container iframe { width: 100%; height: 100%; border: none; }
 
-        /* 7. Roundel */
-        .quote-roundel {
-            position: fixed;
-            top: 65%;
-            right: 20px;
-            transform: translateY(-50%);
-            width: 90px;
-            height: 90px;
-            background-color: var(--gowise-pink);
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            z-index: 1000;
-            transition: transform 0.3s ease, background-color 0.3s ease;
-            text-transform: uppercase;
-            line-height: 1.2;
-        }
-        .quote-roundel:hover {
-            transform: translateY(-50%) scale(1.08);
-            background-color: var(--gowise-magenta);
-        }
-
         /* Meet The Team Floating Roundel */
         .team-roundel {
             position: fixed;
-            top: calc(65% + 105px);
+            top: 65%;
             right: 20px;
             transform: translateY(-50%);
             width: 90px;
@@ -1054,7 +1025,6 @@
             
             footer { padding: 40px 0; }
             
-            .quote-roundel { display: none !important; }
         }
 
         @media (max-width: 768px) {
@@ -1265,10 +1235,6 @@
         </section>
 
     </main>
-
-    <div class="quote-roundel" id="quoteRoundel">
-        <span>Get a<br>Quote</span>
-    </div>
 
     <button type="button" class="team-roundel" id="teamRoundel" aria-label="Meet the Team">
         <span>Meet<br>the<br>Team</span>
@@ -1667,7 +1633,6 @@
         createObserver('.pink-divider', 'visible', 1.0);
 
         // --- Smart Project Brief Modal & Form Logic ---
-        const roundel = document.getElementById('quoteRoundel');
         const navQuoteBtn = document.getElementById('navQuoteBtn');
         const navQuoteBtnMobile = document.getElementById('navQuoteBtnMobile');
         const quoteModal = document.getElementById('quoteModal');
@@ -1755,7 +1720,6 @@
             setTimeout(() => quoteModal.classList.add('active'), 10);
         };
 
-        if(roundel) roundel.addEventListener('click', showQuoteModal);
         if(navQuoteBtn) navQuoteBtn.addEventListener('click', showQuoteModal);
         if(navQuoteBtnMobile) navQuoteBtnMobile.addEventListener('click', showQuoteModal);
 
