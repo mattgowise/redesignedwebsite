@@ -1,4 +1,1092 @@
-// --- Smart Project Brief Modal & Form Logic ---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no">
+    
+    <!-- SEO Optimization -->
+    <title>Complete Print, Binding & Design Services in Norwich | Gowise Print</title>
+    <meta name="description" content="From corporate brochure rollouts to specialized 500-unit independent zines, GoWise Print delivers uncompromising quality printing, binding, and design in Norwich.">
+    <meta name="keywords" content="Print Services Norwich, Lithographic Printing, 5-Colour Digital Print, Book Binding, Graphic Design Norwich, Zine Printing">
+    <link rel="canonical" href="https://www.gowise.co.uk/services.html">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="Complete Print, Binding & Design Services in Norwich">
+    <meta property="og:description" content="Advanced printing technology, comprehensive book binding, and expert pre-press design under one roof.">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Local Business Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "GoWise Print",
+      "image": "https://www.gowise.co.uk/gowise-logo.png",
+      "@id": "https://www.gowise.co.uk",
+      "url": "https://www.gowise.co.uk",
+      "telephone": "+441603431304",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4 Belmore Road, Thorpe St Andrew",
+        "addressLocality": "Norwich",
+        "addressRegion": "Norfolk",
+        "postalCode": "NR7 0PT",
+        "addressCountry": "UK"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 52.6323,
+        "longitude": 1.3415
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:30",
+          "closes": "17:00"
+        }
+      ],
+      "sameAs": []
+    }
+    </script>
+
+    <style>
+        /* Base Reset & Universal Font Enforcement */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: "Roboto", -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            font-weight: 300; 
+        }
+
+        /* Utility */
+        .mobile-break { display: none; } 
+        
+        /* Enable smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+
+        body { color: #333; overflow-x: hidden; background-color: #fcfcfc; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Color Variables */
+        :root {
+            --gowise-magenta: #ff00ff;
+            --gowise-pink: #fd13f0;
+            --gowise-cyan: #009ee0; 
+            --header-dark: #333333;
+            --transition-speed: 0.4s;
+        }
+
+        /* Typography Styles */
+        h1, h2, h3, h4 { font-weight: 300; color: var(--header-dark); text-transform: uppercase; letter-spacing: 1px; }
+        p { line-height: 1.6; color: #555; margin-bottom: 15px; font-weight: 300; font-size: 18px; }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--gowise-magenta);
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 3px;
+            transition: background-color var(--transition-speed), transform 0.2s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 15px;
+            letter-spacing: normal;
+        }
+        .btn:hover { background-color: var(--gowise-pink); transform: translateY(-2px); }
+
+        /* Image Helpers */
+        .cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Header & Nav */
+        .top-bar { background-color: var(--gowise-magenta); color: #fff; display: flex; justify-content: space-between; padding: 8px 5%; font-size: 14px; font-weight: 400; }
+        .top-bar a { text-decoration: none; color: inherit; }
+
+        header { background-color: var(--header-dark); color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .header-right { display: none; }
+        .logo img { max-height: 90px; width: auto; transition: transform 0.3s ease; }
+        .logo:hover img { transform: scale(1.05); }
+        
+        .main-nav { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 300; }
+        .main-nav li { position: relative; padding: 10px 0; }
+        .main-nav a { padding: 5px 10px; transition: color 0.3s; text-transform: uppercase; }
+        .main-nav a:not(.btn-quote):hover, .main-nav a.active { color: var(--gowise-cyan); }
+        
+        .btn-quote { background-color: var(--gowise-magenta); color: #fff !important; padding: 10px 20px !important; border-radius: 3px; font-weight: 600; transition: background-color 0.3s ease, transform 0.2s ease; }
+        .btn-quote:hover { background-color: var(--gowise-pink); transform: translateY(-2px); }
+
+        .dropdown { display: none; position: absolute; top: 100%; left: 0; background-color: var(--gowise-cyan); min-width: 240px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 99; }
+        .main-nav li:hover .dropdown { display: block; animation: dropFade 0.3s ease forwards; }
+        .dropdown li { padding: 0; }
+        .dropdown a { display: block; padding: 12px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); font-size: 14px; text-transform: none; color: #ffffff; }
+        .dropdown a:hover { background-color: rgba(0, 0, 0, 0.15); color: #fff; padding-left: 20px; transition: padding 0.3s ease, background-color 0.3s ease; }
+
+        @keyframes dropFade { 
+            from { opacity: 0; transform: translateY(-10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* 1. Inner Hero Section */
+        .inner-hero {
+            position: relative;
+            width: 100%;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            background-color: #111;
+            overflow: hidden;
+        }
+        
+        .inner-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+            margin: 0 5%;
+            max-width: 900px;
+            color: #fff;
+            background-color: rgba(0, 0, 0, 0.65);
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .inner-hero-content h1 { font-size: 42px; color: #fff; margin-bottom: 20px; line-height: 1.2; opacity: 0; animation: slideUpFade 0.8s forwards; }
+        .inner-hero-content p { font-size: 20px; color: #ddd; font-weight: 300; opacity: 0; animation: slideUpFade 0.8s 0.2s forwards; line-height: 1.6; }
+        
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .hero-bg img { animation: kenBurns 20s infinite alternate ease-in-out; }
+
+        @keyframes slideUpFade { 
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes kenBurns { 
+            from { transform: scale(1); } 
+            to { transform: scale(1.1); } 
+        }
+
+        /* Universal Content Wrapper */
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* 2. Intro Section */
+        .page-intro { padding: 60px 0 40px; text-align: center; }
+        .page-intro p { font-size: 20px; line-height: 1.6; color: #555; max-width: 65ch; margin: 0 auto; }
+
+        /* 3. Alternating Service Rows */
+        .services-detail-section { padding: 0 0 60px 0; }
+        
+        /* Animated Magenta Divider */
+        .magenta-divider { 
+            border: none; 
+            height: 4px; 
+            background-color: var(--gowise-magenta); 
+            width: 0; 
+            margin: 0 auto 60px auto; 
+            opacity: 0;
+            transition: width 1s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease-out; 
+        }
+        .magenta-divider.visible { width: 120px; opacity: 1; }
+
+        /* Service Article Block */
+        .service-article {
+            margin-bottom: 60px;
+            scroll-margin-top: 160px;
+        }
+        .service-article:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Full-Width Service Header */
+        .service-banner {
+            background-color: var(--gowise-magenta);
+            color: #fff;
+            padding: 15px 5%;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            border-radius: 4px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            line-height: 1.2;
+            width: 100%;
+        }
+        .service-banner span {
+            display: inline-block;
+            opacity: 0;
+            transition: opacity 0.5s ease-out 0.4s;
+        }
+        .service-article.visible .service-banner { transform: scaleX(1); }
+        .service-article.visible .service-banner span { opacity: 1; }
+        
+        /* Standardized to 4fr / 5fr Grid */
+        .service-row {
+            display: grid;
+            grid-template-columns: 4fr 5fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .service-article:nth-child(even) .service-row { grid-template-columns: 5fr 4fr; }
+        .service-article:nth-child(even) .service-text { order: -1; } 
+        
+        .service-img-container { 
+            width: 100%; 
+            aspect-ratio: 3 / 2; 
+            height: auto; 
+            border-radius: 4px; 
+            overflow: hidden; 
+            transform: scale(0);
+            transform-origin: center;
+            opacity: 0;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.6s ease-out;
+        }
+        .service-article.visible .service-img-container { transform: scale(1); opacity: 1; }
+        .service-img-container img { transition: transform 0.6s ease; width: 100%; height: 100%; object-fit: cover; }
+        .service-article:hover .service-img-container img { transform: scale(1.02); }
+        
+        .service-text > p { font-size: 18px; margin-bottom: 25px; font-weight: 300; color: #555; line-height: 1.6; }
+        
+        .service-features { list-style: none; padding: 0; }
+        .service-features li { position: relative; margin-bottom: 20px; font-size: 18px; font-weight: 300; line-height: 1.6; color: #555; }
+        .service-features strong { display: block; font-size: 18px; font-weight: 600; color: var(--gowise-cyan); margin-bottom: 5px; text-transform: none; letter-spacing: normal; }
+
+        .service-text > p, .service-text > .service-features, .service-text > .btn {
+            opacity: 0;
+            transition: opacity 0.6s ease-out 0.7s;
+        }
+        .service-article.visible .service-text > p, .service-article.visible .service-text > .service-features, .service-article.visible .service-text > .btn { opacity: 1; }
+
+        /* 4. Comparison Cards (Digital/Litho) */
+        .resource-section { 
+            padding: 60px 0; 
+            scroll-margin-top: 100px; 
+            background-color: var(--header-dark); 
+            position: relative; 
+            z-index: 2;
+            width: 100%;
+        }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .resource-section .section-header h2 { font-size: 36px; color: var(--gowise-magenta); margin-bottom: 15px; }
+        .resource-section .section-header p { font-size: 18px; color: #ddd; max-width: 65ch; margin: 0 auto; line-height: 1.6; }
+
+        .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        
+        .comparison-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 4px;
+            border-top: 4px solid var(--gowise-cyan);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            display: flex;
+            flex-direction: column;
+            height: 100%; 
+        }
+        .comparison-card.visible { opacity: 1; transform: translateY(0); }
+        
+        .card-content { flex-grow: 1; }
+        .comparison-card h3 { font-size: 24px; margin-bottom: 20px; color: var(--header-dark); }
+        .comparison-card p { font-size: 18px; font-weight: 300; line-height: 1.6; color: #555; margin-bottom: 15px; }
+        .comparison-card strong { font-weight: 600; color: var(--header-dark); text-transform: none; letter-spacing: normal; }
+
+        .comparison-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin-top: auto;
+            padding-top: 35px;
+            margin-bottom: 10px;
+        }
+
+        /* 5. Footer & Location */
+        footer { 
+            background: var(--header-dark); 
+            color: #fff; 
+            position: relative; 
+            overflow: hidden; 
+            padding: 60px 0; 
+            width: 100%;
+            border-top: 4px solid var(--gowise-magenta); 
+        }
+        footer p { color: #ffffff; } 
+        
+        .footer-content { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+        .footer-header { margin-bottom: 40px; text-align: center; }
+        .footer-header h2 { color: #ffffff; font-size: 32px; }
+        .footer-grid { display: flex; align-items: stretch; justify-content: space-between; gap: 40px; }
+        .footer-text-columns { flex: 1; display: flex; justify-content: flex-start; gap: 60px; font-size: 16px; line-height: 1.6; padding-top: 20px; }
+        .map-container { flex: 0 0 400px; height: 300px; background: #ddd; border-radius: 4px; overflow: hidden; }
+        .map-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* Modal Form Setup */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s ease; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { background: #fff; padding: 40px; border-radius: 4px; max-width: 500px; width: 90%; position: relative; transform: translateY(20px); transition: transform 0.4s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 32px; cursor: pointer; color: #888; transition: color 0.3s; line-height: 1; }
+        .close-modal:hover { color: var(--gowise-pink); }
+        .modal-content h3 { color: var(--gowise-magenta); margin-bottom: 20px; font-size: 28px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 16px; color: var(--header-dark); text-transform: none; letter-spacing: normal; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; font-family: inherit; transition: border-color 0.3s; }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--gowise-magenta); outline: none; }
+
+        /* --- Smart Project Brief Modal --- */
+        .modal-content.brief-modal {
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 35px;
+        }
+        .brief-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .brief-progress::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e5e5;
+            z-index: 1;
+        }
+        .progress-step {
+            position: relative;
+            z-index: 2;
+            background: #fff;
+            padding: 0 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+        }
+        .progress-step span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            margin: 0 auto 5px;
+            border-radius: 50%;
+            background: #e5e5e5;
+            color: #666;
+            font-weight: 800;
+            transition: all 0.3s ease;
+        }
+        .progress-step.active span { background: var(--gowise-magenta); color: #fff; }
+        .progress-step.active { color: var(--header-dark); }
+        .progress-step.completed span { background: var(--gowise-cyan); color: #fff; }
+
+        .brief-step { display: none; animation: fadeInStep 0.3s ease; }
+        .brief-step.active { display: block; }
+        @keyframes fadeInStep {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .project-type-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .type-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+            background: #fff;
+        }
+        .type-card:hover {
+            border-color: var(--gowise-cyan);
+            background: #f9fdff;
+        }
+        .type-card.selected {
+            border-color: var(--gowise-magenta);
+            background: #fff5ff;
+            box-shadow: 0 4px 12px rgba(255, 0, 255, 0.12);
+        }
+        .type-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--header-dark);
+            margin-bottom: 4px;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+        .type-card p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .brief-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .brief-modal select,
+        .brief-modal input,
+        .brief-modal textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fff;
+            transition: border-color 0.3s;
+        }
+        .brief-modal textarea { min-height: 90px; }
+        .brief-modal select:focus,
+        .brief-modal input:focus,
+        .brief-modal textarea:focus {
+            border-color: var(--gowise-magenta);
+            outline: none;
+        }
+
+        .brief-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .brief-nav .btn { margin-top: 0; }
+        .brief-nav .btn-back {
+            background: transparent;
+            color: #555;
+            border: 1px solid #ccc;
+        }
+        .brief-nav .btn-back:hover {
+            background: #f2f2f2;
+            color: #222;
+            transform: none;
+        }
+
+        @media (max-width: 600px) {
+            .project-type-grid, .brief-row { grid-template-columns: 1fr; }
+            .modal-content.brief-modal { padding: 25px 20px; }
+        }
+
+        /* Universal Anchor Target Fix */
+        [id] { scroll-margin-top: 160px !important; }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        
+        /* 1050px Breakpoint: Hamburger & Grid collapses */
+        @media (max-width: 1050px) {
+            .mobile-break { display: block; }
+
+            header { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 15px 5%; }
+            .header-right { display: flex; align-items: center; gap: 15px; }
+            .header-right .btn-quote { padding: 8px 12px !important; font-size: 12px; margin-top: 0; }
+            
+            /* Hamburger animated toggle setup */
+            .hamburger { display: flex; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 5px; z-index: 1001; }
+            .hamburger span { display: block; width: 25px; height: 3px; background-color: #fff; transition: 0.3s; }
+            .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            
+            nav { width: 100%; display: none; margin-top: 15px; }
+            nav.active { display: block; }
+            
+            .main-nav { flex-direction: column; align-items: flex-start; gap: 0; }
+            .main-nav li { width: 100%; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .main-nav a { display: block; padding: 15px 0; font-size: 16px; }
+            
+            /* Hide the desktop quote button since it moved to the header wrapper */
+            .main-nav a.desktop-quote { display: none !important; }
+            
+            .dropdown { position: static; display: none; background-color: transparent; box-shadow: none; min-width: 100%; border-left: 2px solid var(--gowise-cyan); margin-left: 10px; }
+            .main-nav li:hover .dropdown, .main-nav li:active .dropdown { display: block; animation: none; }
+            .dropdown a { padding: 10px 15px; border-bottom: none; font-size: 16px; }
+            
+            /* Responsive Grid Collapse */
+            .service-row { grid-template-columns: 1fr !important; gap: 40px; }
+            .service-article:nth-child(even) .service-text { order: 0; } 
+            
+            .comparison-grid { grid-template-columns: 1fr; }
+            .footer-grid { flex-wrap: wrap; justify-content: center; text-align: center; }
+            .footer-text-columns { flex-direction: column; gap: 30px; align-items: center; }
+            .map-container { width: 100%; flex: 1 1 100%; }
+        }
+
+        /* 768px Breakpoint: Mobile specific layout tweaks */
+        @media (max-width: 768px) {
+            .mobile-break { display: block; }
+            
+            /* Top Bar on one line without underlines */
+            .top-bar { flex-direction: row; justify-content: center; gap: 15px; font-size: 14px; white-space: nowrap; }
+            .top-bar a { text-decoration: none !important; }
+
+            /* Stacked Hero Overrides */
+            .inner-hero { min-height: 40vh; flex-direction: column; justify-content: center; overflow: hidden; padding: 40px 0; }
+            .hero-bg { position: absolute; height: 100%; width: 100%; flex-shrink: 0; top: 0; left: 0; }
+            .inner-hero-content { 
+                position: relative; 
+                background-color: rgba(0, 0, 0, 0.65); 
+                margin: 0 5%; 
+                padding: 30px 5%; 
+                border-radius: 8px; 
+                width: auto; 
+                max-width: 100%; 
+                backdrop-filter: blur(5px); 
+            }
+            
+            .inner-hero-content h1 { font-size: 28px; color: #ffffff; }
+            .inner-hero-content p { color: #dddddd; font-size: 16px; }
+
+            /* Mobile Carousel implementation for Service Rows */
+            .services-detail-section .content-wrapper {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 20px;
+                padding-bottom: 20px;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .services-detail-section .content-wrapper::-webkit-scrollbar { display: none; }
+            
+            .service-article { 
+                flex: 0 0 88vw;
+                scroll-snap-align: center;
+                margin-bottom: 0; 
+            }
+            .service-row { gap: 20px; }
+            
+            .service-banner { font-size: 20px; padding: 12px 5%; }
+
+            .footer-header h2 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="tel:+441603431304">Tel: +44 (0)1603 431304</a>
+        <a href="mailto:print@gowise.co.uk">print@gowise.co.uk</a>
+    </div>
+
+    <!-- Navigation -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="gowise-logo.png" alt="Gowise Print Logo">
+        </a>
+        
+        <!-- Mobile Actions: Quote + Animated Hamburger -->
+        <div class="header-right">
+            <a href="#" id="navQuoteBtnMobile" class="btn-quote">GET A QUOTE</a>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <nav id="navMenu">
+            <ul class="main-nav">
+                <li><a href="index.html">HOME</a></li>
+                <li>
+                    <a href="services.html" class="active">SERVICES ▾</a>
+                    <ul class="dropdown">
+                        <li><a href="services.html#printing">Commercial Printing</a></li>
+                        <li><a href="services.html#binding">Book Binding & Finishing</a></li>
+                        <li><a href="services.html#design">Graphic Design & Artwork</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="plant-list.html">EQUIPMENT & CAPABILITIES ▾</a>
+                    <ul class="dropdown">
+                        <li><a href="plant-list.html#digital">Digital Press</a></li>
+                        <li><a href="plant-list.html#litho">Lithographic Press</a></li>
+                        <li><a href="plant-list.html#finishing">Finishing & Binding</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="resources.html">PRINT RESOURCES ▾</a>
+                    <ul class="dropdown">
+                        <li><a href="resources.html#colour-guide">Understanding Colour (CMYK vs RGB)</a></li>
+                        <li><a href="resources.html#digital-vs-litho">Digital vs. Lithographic</a></li>
+                        <li><a href="resources.html#setup-checklist">Artwork Setup Checklist</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="about.html">ABOUT US ▾</a>
+                    <ul class="dropdown">
+                        <li><a href="about.html#history">Our History</a></li>
+                        <li><a href="about.html#sustainability">Sustainability</a></li>
+                        <li><a href="about.html#insights">Print Insights</a></li>
+                        <li><a href="about.html#team">The GoWise Team</a></li>
+                    </ul>
+                </li>
+                <li><a href="news.html">NEWS</a></li>
+                <li><a href="#" id="navQuoteBtn" class="btn-quote desktop-quote">GET A QUOTE</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="inner-hero" aria-label="Introduction">
+            <div class="hero-bg">
+                <img src="Services-1.jpg" alt="GoWise Print facility in Norwich offering commercial print, binding and design services" class="cover-img">
+            </div>
+            <div class="inner-hero-content">
+                <h1>Complete Print, Binding & Design Services in Norwich</h1>
+                <p>Finding a print partner who understands the nuances of your project shouldn't be difficult. Whether you need a massive corporate brochure rollout or a highly specialized, 500-unit run of an independent zine, GoWise delivers uncompromising quality from our Thorpe St Andrew facility.</p>
+            </div>
+        </section>
+
+        <!-- 2. Intro Section -->
+        <section class="page-intro scroll-reveal">
+            <div class="content-wrapper">
+                <p>By housing advanced printing technology, comprehensive book binding, and an expert pre-press design team under one roof, we ensure your project transitions seamlessly from a digital file to a perfectly finished physical product. Explore our core services below to see how we bring your ideas to the page.</p>
+            </div>
+        </section>
+
+        <!-- 3. Services Core Breakdown -->
+        <hr class="magenta-divider scroll-reveal">
+        
+        <section class="services-detail-section">
+            <div class="content-wrapper">
+                
+                <!-- Category 1: Printing -->
+                <article id="printing" class="service-article scroll-reveal">
+                    <h2 class="service-banner"><span>1. Commercial & Independent Printing</span></h2>
+                    <div class="service-row">
+                        <div class="service-img-container">
+                            <img src="Services-2.jpg" alt="Spot colour lithographic printing press at GoWise Print Norwich" class="cover-img">
+                        </div>
+                        <div class="service-text">
+                            <p>We don't believe in a one-size-fits-all approach to ink and paper. We match your specific run size, budget, and colour requirements with the ideal printing press, ensuring flawless detail and maximum cost-efficiency.</p>
+                            
+                            <ul class="service-features">
+                                <li>
+                                    <strong>Spot Colour Lithographic Printing</strong>
+                                    When brand consistency is paramount, our traditional litho presses deliver. We are specialists in exact Pantone® ink matching, making this the perfect choice for corporate stationery, packaging, and high-volume runs where extreme precision and vibrant solid colours are non-negotiable.
+                                </li>
+                                <li>
+                                    <strong>5-Colour Digital Printing</strong>
+                                    Our cutting-edge Fujifilm 5UPER COLOUR© press goes far beyond standard CMYK. By utilizing an expanded colour gamut, we achieve incredibly rich RGB tones and simulate Pantone colours with stunning accuracy. Digital is fast, cost-effective for shorter runs, and perfect for variable data printing.
+                                </li>
+                                <li>
+                                    <strong>Custom Formats & Stocks</strong>
+                                    We optimize your artwork for both standard and custom raw sheet sizes (including 320x450mm and 450x640mm) to reduce waste and keep your costs down, whether you're printing heavy-stock art prints or high-volume flyers.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Category 2: Binding -->
+                <article id="binding" class="service-article scroll-reveal">
+                    <h2 class="service-banner"><span>2. Book Binding & In-House Finishing</span></h2>
+                    <div class="service-row">
+                        <div class="service-img-container">
+                            <img src="Services-3.jpg" alt="Professional book binding services including PUR perfect binding and wire binding in Norfolk" class="cover-img">
+                        </div>
+                        <div class="service-text">
+                            <p>A beautifully printed page is only half the journey; the finish dictates how your publication is experienced. Because we handle all our binding in-house, we maintain complete quality control without the delays of outsourcing.</p>
+                            
+                            <ul class="service-features">
+                                <li>
+                                    <strong>PUR Perfect Binding</strong>
+                                    The gold standard for paperback books, thick catalogues, and graphic novels. Polyurethane Reactive (PUR) glue is significantly stronger and more flexible than standard adhesives, ensuring your book won't crack even when opened completely flat.
+                                </li>
+                                <li>
+                                    <strong>Square Back Binding</strong>
+                                    Get the premium, flat-spine look of a perfect-bound book with the cost-effectiveness of stapling. Ideal for independent creators, atmospheric folklore zines, and limited-edition lookbooks, this method presses the folded spine flat so your publication stacks and presents beautifully.
+                                </li>
+                                <li>
+                                    <strong>Wire Binding</strong>
+                                    When your manual, sketchbook, or presentation deck needs to lay entirely flat or fold back 360 degrees, our durable wire-o binding offers the most practical and professional finish.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Category 3: Design -->
+                <article id="design" class="service-article scroll-reveal">
+                    <h2 class="service-banner"><span>3. Graphic Design & Artwork Setup</span></h2>
+                    <div class="service-row">
+                        <div class="service-img-container">
+                            <img src="Services-4.jpg" alt="Graphic design and print-ready artwork setup services at GoWise Print" class="cover-img">
+                        </div>
+                        <div class="service-text">
+                            <p>Even the best presses can't fix poorly prepared files. Our full in-house graphic design and pre-press team is here to bridge the gap between your screen and our printers.</p>
+                            
+                            <ul class="service-features">
+                                <li>
+                                    <strong>Print-Ready File Setup</strong>
+                                    Let us take the stress out of commercial print preparation. We can review your files to ensure perfect CMYK conversions, correct bleed margins, and proper resolution, so your final product looks exactly as you envisioned.
+                                </li>
+                                <li>
+                                    <strong>Creative Design Services</strong>
+                                    Bring us a rough concept, and our experienced designers will bring it to life. From striking corporate branding to layout design for multi-page publications, we merge deep technical printing knowledge with a wealth of creative experience to save you time and money.
+                                </li>
+                            </ul>
+                            <a href="resources.html" class="btn">Read Our Artwork Guide</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+        
+        <!-- 4. Digital vs Litho Section -->
+        <section id="digital-vs-litho" class="resource-section">
+            <div class="content-wrapper">
+                <div class="section-header scroll-reveal">
+                    <h2>Digital vs. Lithographic Printing</h2>
+                    <p>Which is right for you? Choosing the right press depends entirely on your quantity, timeline, and quality requirements.</p>
+                </div>
+                
+                <div class="comparison-grid">
+                    <div class="comparison-card scroll-reveal" style="transition-delay: 0s;">
+                        <div class="card-content">
+                            <h3>Digital Printing</h3>
+                            <p><strong>Best for short to medium runs (typically 1 to 500 units).</strong></p>
+                            <p>Because there are no traditional printing plates to set up, digital is incredibly fast and cost-effective for smaller batches, limited-edition art prints, and variable data projects.</p>
+                        </div>
+                        <img src="images/revoria.svg" alt="Fujifilm Revoria 5-colour digital printing press for short run printing" class="comparison-img">
+                    </div>
+                    <div class="comparison-card scroll-reveal" style="transition-delay: 0.2s;">
+                        <div class="card-content">
+                            <h3>Lithographic Printing (Litho)</h3>
+                            <p><strong>Best for high-volume commercial runs.</strong></p>
+                            <p>Litho uses wet ink and custom plates. The initial setup takes longer and costs more, but once the press is running, the cost-per-page drops drastically. Litho also allows us to use traditional Pantone® spot colours and print on much larger raw sheet sizes (such as 450x640mm) for maximum yield.</p>
+                        </div>
+                        <img src="images/heidelberg.svg" alt="Heidelberg lithographic press for high-volume commercial printing" class="comparison-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Smart Project Brief Modal Window -->
+    <div class="modal-overlay" id="quoteModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
+        <div class="modal-content brief-modal">
+            <span class="close-modal" id="closeModal" aria-label="Close">&times;</span>
+            <h3 id="briefModalTitle" style="margin-bottom: 6px;">Start a Project Brief</h3>
+            <p style="font-size: 14px; margin-bottom: 20px;">Tell us a few quick details so our team can send an accurate quote.</p>
+
+            <!-- Progress Indicator -->
+            <div class="brief-progress" id="briefProgress">
+                <div class="progress-step active" data-step="1"><span>1</span>Project</div>
+                <div class="progress-step" data-step="2"><span>2</span>Specs</div>
+                <div class="progress-step" data-step="3"><span>3</span>Contact</div>
+            </div>
+
+            <form id="asyncQuoteForm">
+                <input type="hidden" name="access_key" value="3c30689d-ea16-4629-92a1-5737b09d6f4c">
+                <input type="hidden" name="subject" id="briefSubject" value="New Project Brief - GoWise Print">
+                <input type="hidden" name="Project Category" id="selectedCategory" value="">
+
+                <!-- STEP 1: Choose Project Type -->
+                <div class="brief-step active" data-step="1">
+                    <div class="project-type-grid">
+                        <button type="button" class="type-card" data-category="Book / Zine Binding">
+                            <h4>Book, Zine or Catalogue</h4>
+                            <p>PUR paperback, square-back, or wire-o bound publications.</p>
+                        </button>
+                        <button type="button" class="type-card" data-category="Commercial Print">
+                            <h4>Commercial Print</h4>
+                            <p>Brochures, flyers, stationery, art prints &amp; Pantone litho.</p>
+                        </button>
+                        <button type="button" class="type-card" data-category="Trade Print & Finishing">
+                            <h4>Trade &amp; Finishing</h4>
+                            <p>Overflow litho/digital capacity or in-house trade binding.</p>
+                        </button>
+                        <button type="button" class="type-card" data-category="Design & General Enquiry">
+                            <h4>Design / Not Sure Yet</h4>
+                            <p>Artwork setup, pre-press advice, or a bespoke print idea.</p>
+                        </button>
+                    </div>
+                    <p id="step1Error" style="color: #d62f8a; font-size: 13px; display: none; margin-bottom: 10px;">Please select a project type to continue.</p>
+                    <div class="brief-nav" style="justify-content: flex-end;">
+                        <button type="button" class="btn" id="nextToStep2">Next: Specifications &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Dynamic Specifications -->
+                <div class="brief-step" data-step="2">
+
+                    <!-- 2A: Book / Zine Binding -->
+                    <div class="spec-group" data-for="Book / Zine Binding" style="display:none;">
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="bookSize">Finished Size</label>
+                                <select id="bookSize" name="Finished Size">
+                                    <option value="A5 (148 x 210mm)">A5 (148 x 210mm)</option>
+                                    <option value="A4 (210 x 297mm)">A4 (210 x 297mm)</option>
+                                    <option value="210 x 210mm Square">210 x 210mm Square</option>
+                                    <option value="Custom Size (details in notes)">Custom Size</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookBinding">Binding Style</label>
+                                <select id="bookBinding" name="Binding Style">
+                                    <option value="PUR Perfect Binding">PUR Perfect Binding</option>
+                                    <option value="Square-Back Fold & Staple">Square-Back Fold &amp; Staple</option>
+                                    <option value="Wire-O Binding">Wire-O Binding</option>
+                                    <option value="Saddle Stitched / Unsure">Saddle Stitched / Advise Me</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="bookPages">Approx. Page Count (inc. cover)</label>
+                                <input type="text" id="bookPages" name="Page Count" placeholder="e.g. 48pp or 120pp">
+                            </div>
+                            <div class="form-group">
+                                <label for="bookQty">Quantity</label>
+                                <input type="number" id="bookQty" name="Quantity" min="1" placeholder="e.g. 250">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookStock">Preferred Paper / Cover Stock</label>
+                            <input type="text" id="bookStock" name="Paper & Cover Stock" placeholder="e.g. 300gsm matt laminated cover, 130gsm silk inner (or 'Advise me')">
+                        </div>
+                    </div>
+
+                    <!-- 2B: Commercial Print -->
+                    <div class="spec-group" data-for="Commercial Print" style="display:none;">
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="commItem">Print Item</label>
+                                <select id="commItem" name="Print Item">
+                                    <option value="Flyers / Leaflets">Flyers / Leaflets</option>
+                                    <option value="Brochures / Folded">Folded Brochures</option>
+                                    <option value="Business Cards / Stationery">Business Cards / Stationery</option>
+                                    <option value="Art Prints / Posters">Art Prints / Posters</option>
+                                    <option value="Other Commercial Print">Other (specify in notes)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="commSize">Finished Size</label>
+                                <select id="commSize" name="Finished Size">
+                                    <option value="A6">A6</option>
+                                    <option value="A5">A5</option>
+                                    <option value="A4">A4</option>
+                                    <option value="A3 / SRA3">A3 / SRA3</option>
+                                    <option value="Custom Size">Custom Size</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="commQty">Quantity</label>
+                                <input type="number" id="commQty" name="Quantity" min="1" placeholder="e.g. 1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="commInk">Ink / Colour Requirement</label>
+                                <select id="commInk" name="Ink Requirement">
+                                    <option value="Full Colour CMYK">Full Colour (CMYK)</option>
+                                    <option value="5-Colour Digital (Expanded Gamut / Specialty)">5-Colour Digital (Fujifilm 5UPER COLOUR)</option>
+                                    <option value="Pantone Spot Colour (Litho)">Pantone Spot Colour (Litho)</option>
+                                    <option value="Black & White">Black &amp; White</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="commStock">Paper Stock &amp; Finishing</label>
+                            <input type="text" id="commStock" name="Stock & Finishing" placeholder="e.g. 170gsm silk, folded, or 350gsm uncoated">
+                        </div>
+                    </div>
+
+                    <!-- 2C: Trade & Finishing -->
+                    <div class="spec-group" data-for="Trade Print & Finishing" style="display:none;">
+                        <div class="brief-row">
+                            <div class="form-group">
+                                <label for="tradeService">Trade Service Needed</label>
+                                <select id="tradeService" name="Trade Service">
+                                    <option value="Trade PUR Binding">Trade PUR Binding</option>
+                                    <option value="Trade Wire / Square-Back Binding">Trade Wire / Square-Back</option>
+                                    <option value="Trade Litho Print (up to 450x640mm)">Trade Litho Print</option>
+                                    <option value="Trade 5-Colour Digital Print">Trade 5-Colour Digital</option>
+                                    <option value="Laminating / General Finishing">Laminating / Finishing</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tradeQty">Run Length / Sheet Count</label>
+                                <input type="text" id="tradeQty" name="Run Length" placeholder="e.g. 2,500 copies">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tradeSpecs">Sheet Size, Stock &amp; Supply Details</label>
+                            <input type="text" id="tradeSpecs" name="Trade Specs" placeholder="e.g. Supplying flat SRA3 sheets, or GoWise to print & bind">
+                        </div>
+                    </div>
+
+                    <!-- 2D: Design / General -->
+                    <div class="spec-group" data-for="Design & General Enquiry" style="display:none;">
+                        <div class="form-group">
+                            <label for="designNeed">How can we help?</label>
+                            <select id="designNeed" name="Enquiry Type">
+                                <option value="Graphic Design & Layout">Graphic Design &amp; Layout</option>
+                                <option value="Artwork Pre-Press / CMYK Setup">Artwork Check &amp; Pre-Press Setup</option>
+                                <option value="Bespoke Print Advice">Bespoke Print Advice / Paper Recommendations</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="designQty">Rough Quantity (if known)</label>
+                            <input type="text" id="designQty" name="Estimated Quantity" placeholder="e.g. 100-500, or not sure yet">
+                        </div>
+                    </div>
+
+                    <div class="brief-nav">
+                        <button type="button" class="btn btn-back" id="backToStep1">&larr; Back</button>
+                        <button type="button" class="btn" id="nextToStep3">Next: Your Details &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Contact & Artwork Status -->
+                <div class="brief-step" data-step="3">
+                    <div class="brief-row">
+                        <div class="form-group">
+                            <label for="briefName">Name *</label>
+                            <input type="text" id="briefName" name="Name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="briefEmail">Email Address *</label>
+                            <input type="email" id="briefEmail" name="Email" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="brief-row">
+                        <div class="form-group">
+                            <label for="briefPhone">Phone (Optional)</label>
+                            <input type="tel" id="briefPhone" name="Phone" placeholder="01603 ...">
+                        </div>
+                        <div class="form-group">
+                            <label for="briefArtwork">Artwork Status</label>
+                            <select id="briefArtwork" name="Artwork Status">
+                                <option value="Print-ready PDF ready to send">Print-ready PDF ready to send</option>
+                                <option value="In progress / needs pre-press check">In progress / needs checking</option>
+                                <option value="Need GoWise design help">Need GoWise design help</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="briefNotes">Deadline &amp; Extra Notes</label>
+                        <textarea id="briefNotes" name="Deadline & Notes" rows="3" placeholder="Any target delivery date, Pantone codes, or special requests..."></textarea>
+                    </div>
+
+                    <div class="brief-nav">
+                        <button type="button" class="btn btn-back" id="backToStep2">&larr; Back</button>
+                        <button type="submit" class="btn" id="submitQuoteBtn">Send Project Brief</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Submission Success Pop-Up -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content" style="max-width: 420px; text-align: center;">
+            <span class="close-modal" id="closeSuccessX">&times;</span>
+            <h3 style="color: var(--gowise-cyan); margin-bottom: 15px;">Thank You!</h3>
+            <p style="font-size: 18px; color: #444; margin-bottom: 25px;">Your quote request has been successfully submitted. Our production team will review your project details and get back to you shortly.</p>
+            <button type="button" class="btn" id="closeSuccessBtn" style="width: 100%; background-color: var(--gowise-cyan);">Close Window</button>
+        </div>
+    </div>
+
+    <!-- Full Width Black Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-header">
+                <h2>Visit Our Norwich<br class="mobile-break"> Print Shop</h2>
+                <p>GoWise Print proudly serves local businesses, independent creators, and trade partners across Norfolk and the UK.</p>
+            </div>
+            <div class="footer-grid">
+                
+                <div class="footer-text-columns">
+                    <div>
+                        <p style="font-size: 18px; margin-bottom: 15px; color: #ffffff; font-weight: 600; text-transform: none; letter-spacing: normal;">CONTACT INFO</p>
+                        <p><strong>Address:</strong><br>4 Belmore Road<br>Thorpe St Andrew<br>Norwich, Norfolk<br>NR7 0PT</p>
+                        <br>
+                        <p><strong>Phone:</strong> +44 (0)1603 431304</p>
+                        <p><strong>Email:</strong> print@gowise.co.uk</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 18px; margin-bottom: 15px; color: #ffffff; font-weight: 600; text-transform: none; letter-spacing: normal;">OPENING HOURS</p>
+                        <p>MONDAY: 08:30 – 17:00<br>TUESDAY: 08:30 – 17:00<br>WEDNESDAY: 08:30 – 17:00<br>THURSDAY: 08:30 – 17:00<br>FRIDAY: 08:30 – 17:00<br>SATURDAY: CLOSED<br>SUNDAY: CLOSED</p>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <iframe src="https://maps.google.com/maps?q=NR7%200PT&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen title="GoWise Print Location Map"></iframe>
+                </div>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileNav = document.querySelector('nav');
+        
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+        });
+
+        const createObserver = (selector, visibleClass, threshold = 0.15) => {
+            const elements = document.querySelectorAll(selector);
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add(visibleClass);
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, { threshold: threshold });
+            
+            elements.forEach(el => observer.observe(el));
+        };
+
+        createObserver('.scroll-reveal', 'visible', 0.15);
+
+        // --- Smart Project Brief Modal & Form Logic ---
         const navQuoteBtn = document.getElementById('navQuoteBtn');
         const navQuoteBtnMobile = document.getElementById('navQuoteBtnMobile');
         const quoteModal = document.getElementById('quoteModal');
@@ -132,3 +1220,6 @@
                 .finally(() => { submitBtn.textContent = "Send Project Brief"; submitBtn.disabled = false; });
             });
         }
+    </script>
+</body>
+</html>
