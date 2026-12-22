@@ -286,7 +286,34 @@
         }
 
         /* 4. Our Services Grid */
-        .services-section { padding: 0 5% 100px; max-width: 1400px; margin: 0 auto; }
+        .services-section {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding: 70px 5% 100px;
+            background-color: #fcfcfc;
+        }
+        .services-parallax-bg {
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 100%;
+            height: 140%;
+            background-image: url('print-room-1.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.14; /* Lower = fainter (0.08), Higher = stronger (0.22) */
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform;
+        }
+        .services-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .services-section .service-desc { color: #222; }
         .services-header { text-align: center; margin-bottom: 60px; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
         .services-header.visible { opacity: 1; transform: translateY(0); }
         .services-header h2 { font-size: 36px; color: var(--header-dark); }
@@ -1225,7 +1252,9 @@
         <hr class="pink-divider scroll-reveal">
 
         <section id="services" class="services-section" aria-label="Our Services">
-            <div class="services-header scroll-reveal">
+            <div class="services-parallax-bg" id="servicesParallaxBg" aria-hidden="true"></div>
+            <div class="services-inner">
+                <div class="services-header scroll-reveal">
                 <h2>Our Services</h2>
             </div>
             <div class="squares-grid">
@@ -1265,6 +1294,7 @@
                     <p class="service-desc">Fujifilm 5UPER COLOUR©. Achieve far more Pantone and RGB colours with our expanded colour gamut.</p>
                 </div>
 
+            </div>
             </div>
         </section>
 
@@ -2036,11 +2066,50 @@
                 }
             });
         }
-        window.addEventListener('keydown', (e) => {
+       window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && teamOverlay && teamOverlay.classList.contains('active')) {
                 closeTeamOverlay();
             }
         });
+
+        // --- Subtle Parallax Effect for Our Services Background ---
+        (function () {
+            const servicesSection = document.getElementById('services');
+            const parallaxBg = document.getElementById('servicesParallaxBg');
+            if (!servicesSection || !parallaxBg) return;
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const speed = 0.25; // Higher = slower background movement (try 0.15 to 0.35)
+            let ticking = false;
+
+            const updateParallax = () => {
+                const rect = servicesSection.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+
+                if (rect.bottom >= 0 && rect.top <= windowHeight) {
+                    const sectionCenter = rect.top + rect.height / 2;
+                    const viewportCenter = windowHeight / 2;
+                    const distanceFromCenter = sectionCenter - viewportCenter;
+                    const maxShift = rect.height * 0.18;
+                    const offset = Math.max(-maxShift, Math.min(maxShift, -distanceFromCenter * speed));
+
+                    parallaxBg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+                }
+                ticking = false;
+            };
+
+            const onScroll = () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateParallax);
+                    ticking = true;
+                }
+            };
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', updateParallax);
+            updateParallax();
+        })();
     </script>
 </body>
 </html>
