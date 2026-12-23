@@ -61,7 +61,156 @@
     }
     </script>
 
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I choose digital or lithographic printing for my project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose digital printing for short-to-medium runs (typically 1 to 500 units), tight deadlines, or variable data projects. Choose lithographic (litho) printing for high-volume commercial runs where cost-per-page drops significantly once plates are set up, or when you need traditional Pantone spot colour inks and larger raw sheet sizes such as 450x640mm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you match exact Pantone spot colours or vibrant RGB artwork?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. For corporate branding and packaging requiring exact solid inks, GoWise Print mixes and prints true Pantone spot colours on traditional litho presses. For shorter runs and vibrant illustrations, our Fujifilm 5UPER COLOUR digital press uses an expanded 5-colour gamut to simulate vivid RGB tones and Pantone colours accurately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between PUR, Square Back, and Wire-O binding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PUR Perfect Binding uses strong, flexible Polyurethane Reactive glue for a durable flat spine ideal for paperback books, catalogues, and coated stocks. Square Back Binding folds and staples pages then presses the spine flat for a perfect-bound look at a lower cost, ideal for zines and lookbooks. Wire-O Binding uses metal wire so manuals and sketchbooks lay flat or fold back 360 degrees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you handle all book binding and print finishing in-house?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GoWise Print does not outsource binding. All PUR perfect binding, square-back binding, Wire-O binding, and trimming are completed in-house at our Thorpe St Andrew facility in Norwich."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I set up my artwork files for commercial printing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Supply Print-Ready PDFs with fonts outlined or embedded and transparencies flattened. Images must be at least 300 DPI at actual print size, with a 3mm bleed on all sides for edge-to-edge designs and a 5mm safe zone for important text and logos. Standard print files should be set up in CMYK rather than RGB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can GoWise help with graphic design or checking my print files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our in-house graphic design and pre-press team can inspect existing files for CMYK conversion, bleed margins, and resolution, or create corporate branding, brochures, and multi-page layouts from a rough concept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer trade printing and white-label shipping for other printers and agencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GoWise Print works as a confidential trade production partner for print shops and design agencies across Norfolk and the UK, offering competitive trade pricing, dedicated trade finishing, strict client confidentiality, and 100% white-label dispatch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are you based, what are your opening hours, and do you deliver outside Norwich?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GoWise Print is a family-run commercial printer established in 1983 at 4 Belmore Road, Thorpe St Andrew, Norwich, Norfolk, NR7 0PT. Opening hours are Monday to Friday, 08:30 to 17:00. We serve Norwich, Norfolk, and the wider UK."
+      }
+    }
+  ]
+}
+</script>
+
     <style>
+
+        /* FAQ Section */
+.faq-section {
+    padding: 80px 5%;
+    background-color: #f4f4f4;
+    scroll-margin-top: 100px;
+}
+.faq-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.faq-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.faq-header h2 {
+    font-size: 36px;
+    color: var(--gowise-magenta);
+    margin-bottom: 15px;
+}
+.faq-header p {
+    font-size: 18px;
+    color: #555;
+}
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.faq-item {
+    background: #fff;
+    border-radius: 4px;
+    border-left: 4px solid var(--gowise-cyan);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.faq-item[open] {
+    border-left-color: var(--gowise-magenta);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+.faq-item summary {
+    padding: 22px 26px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--header-dark);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.faq-item summary::after {
+    content: "+";
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--gowise-cyan);
+    flex-shrink: 0;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+.faq-item[open] summary::after {
+    content: "−";
+    color: var(--gowise-magenta);
+}
+.faq-answer {
+    padding: 0 26px 24px 26px;
+    color: #555;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
 
         /* Google Review Button */
 .btn-google-review {
@@ -1100,6 +1249,82 @@
             <button type="button" class="btn" id="closeSuccessBtn" style="width: 100%; background-color: var(--gowise-cyan);">Close Window</button>
         </div>
     </div>
+
+    <!-- FAQ Section -->
+<section id="faq" class="faq-section" aria-label="Frequently Asked Questions">
+    <div class="faq-container">
+        <div class="faq-header scroll-reveal">
+            <h2>Frequently Asked Questions</h2>
+            <p>Quick answers on our printing presses, in-house book binding, artwork setup, and trade services in Norwich.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item scroll-reveal">
+                <summary>Should I choose digital or lithographic printing for my project?</summary>
+                <div class="faq-answer">
+                    <p>Choose <strong>digital printing</strong> for short-to-medium runs (typically 1 to 500 units), tight deadlines, or variable data projects. Choose <strong>lithographic (litho) printing</strong> for high-volume commercial runs where the cost-per-page drops significantly once the plates are set up.</p>
+                    <p>Litho is also ideal when you need traditional Pantone® spot colour inks or larger raw sheet yields (such as 450×640mm).</p>
+                </div>
+            </details>
+
+            <details class="faq-item scroll-reveal">
+                <summary>Can you match exact Pantone® spot colours or vibrant RGB artwork?</summary>
+                <div class="faq-answer">
+                    <p>Yes. For corporate branding and packaging that require exact solid inks, we mix and print true <strong>Pantone® spot colours</strong> on our traditional litho presses.</p>
+                    <p>For shorter runs, illustrations, or designs with bright tones that standard CMYK struggles to hit, our <strong>Fujifilm 5UPER COLOUR© digital press</strong> uses an expanded colour gamut to simulate vivid RGB tones and Pantone colours with exceptional accuracy.</p>
+                </div>
+            </details>
+
+            <details class="faq-item scroll-reveal">
+                <summary>What is the difference between PUR, Square Back, and Wire-O binding?</summary>
+                <div class="faq-answer">
+                    <p><strong>PUR Perfect Binding</strong> uses high-strength, flexible Polyurethane Reactive glue for a durable flat spine that won't crack when opened—ideal for paperback books, thick catalogues, annual reports, and coated stocks.</p>
+                    <p><strong>Square Back Binding</strong> folds and staples your pages, then presses the spine completely flat to give the smart look of a perfect-bound book at a lower cost—perfect for zines, lookbooks, and shorter booklets.</p>
+                    <p><strong>Wire-O Binding</strong> uses precision-punched metal wire so manuals, sketchbooks, and presentation decks can lay completely flat or fold back 360 degrees.</p>
+                </div>
+            </details>
+
+            <details class="faq-item scroll-reveal">
+                <summary>Do you handle all book binding and print finishing in-house?</summary>
+                <div class="faq-answer">
+                    <p>Yes—we do not outsource our binding. All PUR perfect binding, square-back binding, Wire-O binding, and trimming are completed under one roof at our Thorpe St Andrew facility in Norwich, giving you faster turnarounds and strict quality control.</p>
+                </div>
+            </details>
+
+            <details class="faq-item scroll-reveal">
+                <summary>How should I set up my artwork files for commercial printing?</summary>
+                <div class="faq-answer">
+                    <p>We strongly prefer <strong>Print-Ready PDFs</strong> with all fonts outlined or embedded and transparencies flattened. To avoid delays, make sure all images are at least <strong>300 DPI</strong> at actual print size, include a <strong>3mm bleed</strong> on all sides for edge-to-edge designs, and keep important text or logos within a <strong>5mm safe zone</strong> from the trim edge.</p>
+                    <p>Standard print files should be supplied in CMYK rather than RGB, as presses cannot print directly from RGB files.</p>
+                </div>
+            </details>
+
+            <details class="faq-item scroll-reveal">
+                <summary>Can GoWise help with graphic design or checking my print files?</summary>
+                <div class="faq-answer">
+                    <p>Yes. Our in-house graphic design and pre-press team can inspect your existing files for CMYK conversion, bleed margins, and resolution before anything goes to press—or design your corporate branding, brochures, and multi-page layouts from a rough concept.</p>
+                </div>
+            </details>
+
+            <details class="faq-item scroll-reveal">
+                <summary>Do you offer trade printing and white-label shipping for other printers and agencies?</summary>
+                <div class="faq-answer">
+                    <p>Yes. We work as a silent, confidential production partner for trade buyers, design agencies, and fellow print shops across Norfolk and the UK. We offer competitive trade pricing on both printing and dedicated trade finishing, strict client confidentiality, and 100% white-label dispatch in plain packaging or with your own delivery notes.</p>
+                </div>
+            </details>
+
+            <details class="faq-item scroll-reveal">
+                <summary>Where are you based, what are your opening hours, and do you deliver outside Norwich?</summary>
+                <div class="faq-answer">
+                    <p>GoWise Print is an independent, family-run printer established in 1983, located at <strong>4 Belmore Road, Thorpe St Andrew, Norwich, Norfolk, NR7 0PT</strong>. We are open <strong>Monday to Friday, 08:30 – 17:00</strong> (closed Saturday and Sunday).</p>
+                    <p>While many clients visit us in Norwich, we regularly print and ship for businesses, independent publishers, and trade partners across Norfolk and the wider UK. Call us on <strong>+44 (0)1603 431304</strong> or email <strong>print@gowise.co.uk</strong> to discuss your project.</p>
+                </div>
+            </details>
+
+        </div>
+    </div>
+</section>
 
     <footer>
         <div class="content-wrapper">
