@@ -1,0 +1,22 @@
+# Allow all standard search engines and AI crawlers
+User-agent: *
+Allow: /
+
+# Explicitly welcome major AI search & answer bots
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Point crawlers to your sitemap
+Sitemap: https://www.gowise.co.uk/sitemap.xml
